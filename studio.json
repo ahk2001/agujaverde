@@ -28,26 +28,28 @@
     "email": ""
   },
   "images": {
-    "hero_desktop": "assets/images/homedesktop.png",
-    "hero_mobile": "assets/images/homemobile.png",
-    "studio_space": "assets/images/studio-space.jpg"
+    "hero_desktop": "assets/images/homedesktop.webp",
+    "hero_mobile": "assets/images/homemobile.webp",
+    "studio_space": "assets/images/studio-space.webp"
   },
   "works_section": {
     "statement_html": "Piezas únicas <span>sin filtros ni retoques.</span> Blackwork sólido, lettering afilado y freehand pensado <span>para tu piel.</span>",
     "items": [
       {
-        "image": "assets/images/tattoo-01.jpg",
-        "alt": "Tatuaje blackwork y dotwork de araña rúnica con estrellas en antebrazo",
-        "title": "Araña rúnica",
-        "category": "blackwork",
+        "video": "assets/videos/video-01.mp4",
+        "poster": "assets/images/video-01-poster.webp",
+        "alt": "Vídeo de tatuaje cyber-lettering gótico en negro sólido sobre abdomen superior",
+        "title": "Cyber-lettering abdominal",
+        "category": "lettering",
         "artist": "Üelos",
-        "style_label": "Blackwork & Dotwork · Antebrazo",
+        "style_label": "Lettering & Blackwork · Abdomen",
         "year": "2025",
-        "caption": "BLACKWORK / ÜELOS · ANTEBRAZO · DOTWORK Y TRAZO SÓLIDO — ARAÑA RÚNICA"
+        "caption": "LETTERING / ÜELOS · ABDOMEN · BLACKWORK SÓLIDO Y TRAZO ORGÁNICO EN VÍDEO"
       },
       {
-        "image": "assets/images/tattoo-02.jpg",
-        "alt": "Tatuaje de lettering blackwork con degradado en rojo carmesí integrado en hombro",
+        "video": "assets/videos/video-02.mp4",
+        "poster": "assets/images/video-02-poster.webp",
+        "alt": "Vídeo de tatuaje lettering blackwork en negro y rojo integrado en hombro",
         "title": "Lettering en negro y rojo",
         "category": "lettering",
         "artist": "Üelos",
@@ -56,8 +58,20 @@
         "caption": "LETTERING / ÜELOS · HOMBRO · NEGRO SÓLIDO Y DEGRADADO CARMESÍ — COMPOSICIÓN INTEGRADA"
       },
       {
-        "image": "assets/images/tattoo-03.jpg",
-        "alt": "Tatuaje freehand ilustrativo de ninfa del bosque con sombrero de seta en muslo",
+        "video": "assets/videos/video-03.mp4",
+        "poster": "assets/images/video-03-poster.webp",
+        "alt": "Vídeo de tatuaje blackwork freehand adaptado a la lateral de la cabeza y cuello",
+        "title": "Flujo craneal",
+        "category": "freehand",
+        "artist": "Üelos",
+        "style_label": "Blackwork Freehand · Cabeza",
+        "year": "2025",
+        "caption": "FREEHAND / ÜELOS · CABEZA Y CUELLO · TRAZO ORGÁNICO A MANO ALZADA"
+      },
+      {
+        "video": "assets/videos/video-04.mp4",
+        "poster": "assets/images/video-04-poster.webp",
+        "alt": "Vídeo de tatuaje freehand ilustrativo de ninfa del bosque con sombrero de seta en muslo",
         "title": "Ninfa del bosque",
         "category": "freehand",
         "artist": "Üelos",
@@ -66,14 +80,15 @@
         "caption": "FREEHAND / ÜELOS · MUSLO · ILUSTRACIÓN EN PUNTILLISMO Y SOMBRAS SUAVES"
       },
       {
-        "image": "assets/images/tattoo-04.jpg",
-        "alt": "Tatuaje blackwork freehand adaptado a la lateral de la cabeza y cuello",
-        "title": "Flujo craneal",
-        "category": "freehand",
+        "video": "assets/videos/video-05.mp4",
+        "poster": "assets/images/video-05-poster.webp",
+        "alt": "Vídeo de tatuaje blackwork simétrico de gran formato en espalda superior",
+        "title": "Simetría dorsal",
+        "category": "blackwork",
         "artist": "Üelos",
-        "style_label": "Blackwork Freehand · Cabeza",
+        "style_label": "Blackwork · Espalda",
         "year": "2025",
-        "caption": "FREEHAND / ÜELOS · CABEZA Y CUELLO · TRAZO ORGÁNICO A MANO ALZADA"
+        "caption": "BLACKWORK / ÜELOS · ESPALDA SUPERIOR · COMPOSICIÓN SIMÉTRICA DE GRAN FORMATO"
       }
     ]
   },
@@ -81,7 +96,7 @@
     "role_eyebrow": "Artista residente",
     "name": "Üelos",
     "specialty": "Blackwork, Lettering & Freehand",
-    "image": "assets/images/artist-01.png",
+    "image": "assets/images/artist-01.webp",
     "alt": "Üelos tatuando en cabina privada en Aguja Verde Tattoo Alcoy"
   },
   "showcase": {
@@ -89,7 +104,19 @@
     "heading": "Piezas en detalle",
     "items": [
       {
-        "image": "assets/images/tattoo-05.jpg",
+        "image": "assets/images/tattoo-01.webp",
+        "alt": "Tatuaje blackwork y dotwork de araña rúnica con estrellas en antebrazo firmado por Üelos",
+        "tab_title": "Araña rúnica",
+        "tab_subtitle": "Blackwork & Dotwork · Üelos",
+        "stage_title": "Araña rúnica en antebrazo",
+        "desc": "Pieza de alto contraste con sombreado en puntillismo fino, líneas sólidas y detalles rúnicos adaptados a la anatomía del antebrazo.",
+        "artist": "Üelos",
+        "zone": "Antebrazo",
+        "duration": "1 sesión · Blackwork",
+        "style": "Blackwork"
+      },
+      {
+        "image": "assets/images/tattoo-02.webp",
         "alt": "Tatuaje ilustrativo de pez Koi en blanco y negro con sombreado de arrastre en antebrazo",
         "tab_title": "Pez Koi ilustrativo",
         "tab_subtitle": "Ilustración · Üelos",
@@ -101,7 +128,7 @@
         "style": "Blackwork / Ilustración"
       },
       {
-        "image": "assets/images/tattoo-06.jpg",
+        "image": "assets/images/tattoo-03.webp",
         "alt": "Tatuaje estilo New School a todo color de ardilla ilustrada en brazo y hombro",
         "tab_title": "Ardilla New School",
         "tab_subtitle": "New School · Üelos",
@@ -113,7 +140,7 @@
         "style": "New School"
       },
       {
-        "image": "assets/images/tattoo-07.jpg",
+        "image": "assets/images/tattoo-04.webp",
         "alt": "Tatuaje de lettering gótico en tinta negra sólida bajo la rodilla",
         "tab_title": "Lettering en rodilla",
         "tab_subtitle": "Lettering · Üelos",
@@ -121,18 +148,6 @@
         "desc": "Construcción caligráfica simétrica diseñada para acompañar la articulación de la rodilla con negros compactos y finos hilos de telaraña.",
         "artist": "Üelos",
         "zone": "Rodilla / Pierna",
-        "duration": "1 sesión · Blackwork",
-        "style": "Lettering"
-      },
-      {
-        "image": "assets/images/tattoo-08.jpg",
-        "alt": "Tatuaje de cyber-lettering gótico en negro sólido sobre el abdomen superior",
-        "tab_title": "Cyber-lettering abdominal",
-        "tab_subtitle": "Lettering · Üelos",
-        "stage_title": "Pieza simétrica en abdomen",
-        "desc": "Lettering orgánico de gran formato trazado sobre la curvatura del torso, equilibrando remates afilados, rellenos sólidos y detalles en línea fina.",
-        "artist": "Üelos",
-        "zone": "Abdomen superior",
         "duration": "1 sesión · Blackwork",
         "style": "Lettering"
       }

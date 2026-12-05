@@ -19,7 +19,7 @@
   --overlay-backdrop: rgba(10, 10, 10, 0.94);
 
   /* Hero Responsive Backgrounds & Vignette */
-  --hero-bg-image: url('assets/images/homemobile.png');
+  --hero-bg-image: url('assets/images/homemobile.webp');
   --gradient-hero: radial-gradient(
     circle at center,
     rgba(10, 10, 10, 0) 0%,
@@ -55,7 +55,7 @@
 
 @media (min-width: 768px) {
   :root {
-    --hero-bg-image: url('assets/images/homedesktop.png');
+    --hero-bg-image: url('assets/images/homedesktop.webp');
   }
 }
 
@@ -1393,16 +1393,20 @@ html.is-safari .tattoo-band-bg img {
   background-color: var(--bg-secondary);
 }
 
-.tattoo-band-media img {
+.tattoo-band-media img,
+.tattoo-band-media video {
   width: 100%;
   height: 100%;
   object-fit: cover;
   filter: none;
+  display: block;
   transition: transform 0.65s var(--ease-editorial);
 }
 
 .tattoo-band:hover .tattoo-band-media img,
-.tattoo-band:focus-visible .tattoo-band-media img {
+.tattoo-band:hover .tattoo-band-media video,
+.tattoo-band:focus-visible .tattoo-band-media img,
+.tattoo-band:focus-visible .tattoo-band-media video {
   transform: scale(1.025);
 }
 
@@ -2093,7 +2097,7 @@ html.is-safari .tattoo-band-bg img {
   background:
     radial-gradient(circle at 52% 46%, rgba(224, 90, 71, 0.22) 0%, rgba(224, 90, 71, 0) 38%),
     radial-gradient(circle at 46% 54%, rgba(120, 150, 210, 0.16) 0%, rgba(120, 150, 210, 0) 44%),
-    url('assets/images/studio-space.jpg') center / cover no-repeat;
+    url('assets/images/studio-space.webp') center / cover no-repeat;
   opacity: 0.72;
   transform: scale(1.02);
 }
@@ -2484,12 +2488,18 @@ html.is-safari .review-card {
   touch-action: pan-y;
 }
 
-.lightbox-image {
+.lightbox-image,
+.lightbox-video {
   max-width: min(92vw, 900px);
   max-height: calc(100vh - 200px);
   object-fit: contain;
   border: 1px solid var(--border-subtle);
   filter: none;
+}
+
+.lightbox-image[hidden],
+.lightbox-video[hidden] {
+  display: none;
 }
 
 .lightbox-nav {

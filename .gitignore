@@ -2,7 +2,7 @@
 .vercel
 
 # Arquivos brutos locais / não publicados
-assets/videos/
+assets/raw-videos/
 assets/ref/
 info.txt
 

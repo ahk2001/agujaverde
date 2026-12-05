@@ -1,7 +1,7 @@
 .git
 .gitignore
 .vercel
-assets/videos
+assets/raw-videos
 assets/ref
 info.txt
 studio.json
