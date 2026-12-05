@@ -1450,7 +1450,7 @@
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     const SPOT_HALF = 450;
-    const PARALLAX_MAX = 14;
+    const PARALLAX_MAX = 22;
 
     let heroRect = hero.getBoundingClientRect();
     let targetX = heroRect.width * 0.5;
