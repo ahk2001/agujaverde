@@ -1,0 +1,17 @@
+# Vercel
+.vercel
+
+# Arquivos brutos locais / não publicados
+assets/videos/
+assets/ref/
+info.txt
+
+# Ambiente e segredos
+.env
+.env.*
+
+# Sistema / Editor
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log

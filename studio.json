@@ -1,0 +1,205 @@
+{
+  "brand": {
+    "name": "Aguja Verde",
+    "tagline": "Estudio de Tatuajes",
+    "city": "Alcoy",
+    "neighborhood": "Santa Rosa",
+    "year": "2026"
+  },
+  "seo": {
+    "title": "AGUJA VERDE TATTOO — Estudio de Tatuajes en Alcoy (Alicante)",
+    "description": "Aguja Verde Tattoo en Alcoy (Santa Rosa, 03802). Especialistas en Blackwork, Lettering, Freehand y New School con diseños personalizados bajo protocolo sanitario homologado."
+  },
+  "contact": {
+    "whatsapp": "34644068458",
+    "phone_display": "+34 644 06 84 58",
+    "instagram_handle": "agujaverdetattoo",
+    "instagram_url": "https://www.instagram.com/agujaverdetattoo/",
+    "address": "Carrer Gregori Casasempere Juan · Santa Rosa, 03802 Alcoy (Alicante)",
+    "schedule": "Lunes a Sábado · 10:00 a 20:00 (con cita previa)",
+    "maps_query": "Aguja Verde Tattoo, Carrer Gregori Casasempere Juan, Alcoi, Alicante, España",
+    "whatsapp_default_msg": "Hola Aguja Verde Tattoo, quiero pedir presupuesto para un tatuaje."
+  },
+  "legal": {
+    "company_name": "Aguja Verde Tattoo",
+    "legal_address": "Carrer Gregori Casasempere Juan, Santa Rosa, 03802 Alcoy, Alicante, España",
+    "health_registry_region": "Comunitat Valenciana",
+    "nif_cif": "",
+    "email": ""
+  },
+  "images": {
+    "hero_desktop": "assets/images/homedesktop.png",
+    "hero_mobile": "assets/images/homemobile.png",
+    "studio_space": "assets/images/studio-space.jpg"
+  },
+  "works_section": {
+    "statement_html": "Piezas únicas <span>sin filtros ni retoques.</span> Blackwork sólido, lettering afilado y freehand pensado <span>para tu piel.</span>",
+    "items": [
+      {
+        "image": "assets/images/tattoo-01.jpg",
+        "alt": "Tatuaje blackwork y dotwork de araña rúnica con estrellas en antebrazo",
+        "title": "Araña rúnica",
+        "category": "blackwork",
+        "artist": "Üelos",
+        "style_label": "Blackwork & Dotwork · Antebrazo",
+        "year": "2025",
+        "caption": "BLACKWORK / ÜELOS · ANTEBRAZO · DOTWORK Y TRAZO SÓLIDO — ARAÑA RÚNICA"
+      },
+      {
+        "image": "assets/images/tattoo-02.jpg",
+        "alt": "Tatuaje de lettering blackwork con degradado en rojo carmesí integrado en hombro",
+        "title": "Lettering en negro y rojo",
+        "category": "lettering",
+        "artist": "Üelos",
+        "style_label": "Lettering & Blackwork · Hombro",
+        "year": "2025",
+        "caption": "LETTERING / ÜELOS · HOMBRO · NEGRO SÓLIDO Y DEGRADADO CARMESÍ — COMPOSICIÓN INTEGRADA"
+      },
+      {
+        "image": "assets/images/tattoo-03.jpg",
+        "alt": "Tatuaje freehand ilustrativo de ninfa del bosque con sombrero de seta en muslo",
+        "title": "Ninfa del bosque",
+        "category": "freehand",
+        "artist": "Üelos",
+        "style_label": "Freehand Ilustrativo · Muslo",
+        "year": "2025",
+        "caption": "FREEHAND / ÜELOS · MUSLO · ILUSTRACIÓN EN PUNTILLISMO Y SOMBRAS SUAVES"
+      },
+      {
+        "image": "assets/images/tattoo-04.jpg",
+        "alt": "Tatuaje blackwork freehand adaptado a la lateral de la cabeza y cuello",
+        "title": "Flujo craneal",
+        "category": "freehand",
+        "artist": "Üelos",
+        "style_label": "Blackwork Freehand · Cabeza",
+        "year": "2025",
+        "caption": "FREEHAND / ÜELOS · CABEZA Y CUELLO · TRAZO ORGÁNICO A MANO ALZADA"
+      }
+    ]
+  },
+  "artist": {
+    "role_eyebrow": "Artista residente",
+    "name": "Üelos",
+    "specialty": "Blackwork, Lettering & Freehand",
+    "image": "assets/images/artist-01.png",
+    "alt": "Üelos tatuando en cabina privada en Aguja Verde Tattoo Alcoy"
+  },
+  "showcase": {
+    "eyebrow": "Archivo técnico · Sin filtros",
+    "heading": "Piezas en detalle",
+    "items": [
+      {
+        "image": "assets/images/tattoo-05.jpg",
+        "alt": "Tatuaje ilustrativo de pez Koi en blanco y negro con sombreado de arrastre en antebrazo",
+        "tab_title": "Pez Koi ilustrativo",
+        "tab_subtitle": "Ilustración · Üelos",
+        "stage_title": "Pez Koi en black & grey",
+        "desc": "Pieza dinámica adaptada al antebrazo combinando línea firme, textura de escamas y degradados suaves en tinta negra sin saturar la piel.",
+        "artist": "Üelos",
+        "zone": "Antebrazo",
+        "duration": "1 sesión · Black & Grey",
+        "style": "Blackwork / Ilustración"
+      },
+      {
+        "image": "assets/images/tattoo-06.jpg",
+        "alt": "Tatuaje estilo New School a todo color de ardilla ilustrada en brazo y hombro",
+        "tab_title": "Ardilla New School",
+        "tab_subtitle": "New School · Üelos",
+        "stage_title": "Ardilla ilustrada a color",
+        "desc": "Saturación limpia en tonos cálidos y naranjas, volumen expresivo en pelaje y brillos blancos contrastados con contorno sólido.",
+        "artist": "Üelos",
+        "zone": "Hombro / Brazo",
+        "duration": "1 sesión · Full Color",
+        "style": "New School"
+      },
+      {
+        "image": "assets/images/tattoo-07.jpg",
+        "alt": "Tatuaje de lettering gótico en tinta negra sólida bajo la rodilla",
+        "tab_title": "Lettering en rodilla",
+        "tab_subtitle": "Lettering · Üelos",
+        "stage_title": "Caligrafía gótica bajo rodilla",
+        "desc": "Construcción caligráfica simétrica diseñada para acompañar la articulación de la rodilla con negros compactos y finos hilos de telaraña.",
+        "artist": "Üelos",
+        "zone": "Rodilla / Pierna",
+        "duration": "1 sesión · Blackwork",
+        "style": "Lettering"
+      },
+      {
+        "image": "assets/images/tattoo-08.jpg",
+        "alt": "Tatuaje de cyber-lettering gótico en negro sólido sobre el abdomen superior",
+        "tab_title": "Cyber-lettering abdominal",
+        "tab_subtitle": "Lettering · Üelos",
+        "stage_title": "Pieza simétrica en abdomen",
+        "desc": "Lettering orgánico de gran formato trazado sobre la curvatura del torso, equilibrando remates afilados, rellenos sólidos y detalles en línea fina.",
+        "artist": "Üelos",
+        "zone": "Abdomen superior",
+        "duration": "1 sesión · Blackwork",
+        "style": "Lettering"
+      }
+    ]
+  },
+  "reviews": {
+    "title": "Clientes que confían en nuestra tinta.",
+    "subtitle": "Opiniones reales en Alcoy sobre el trato cercano, la higiene del estudio y la cicatrización de cada pieza.",
+    "items": [
+      {
+        "quote": "\"Me hice una pieza de lettering y blackwork con Üelos y el diseño a medida quedó clavado a la anatomía.\"",
+        "detail": "Estudio súper limpio en Santa Rosa, material abierto delante de ti y cero prisas desde el primer trazo.",
+        "author": "Marc Ferrándiz",
+        "initials": "MF",
+        "style": "Blackwork & Lettering"
+      },
+      {
+        "quote": "\"Vine por un diseño freehand y me sorprendió la precisión y la soltura al dibujarlo directo sobre la piel.\"",
+        "detail": "Asesoramiento honesto con el tamaño y la colocación, además de una curación rapidísima siguiendo sus pautas.",
+        "author": "Nuria Gisbert",
+        "initials": "NG",
+        "style": "Freehand"
+      },
+      {
+        "quote": "\"Color vivo y línea impecable en mi pieza New School. De los mejores sitios para tatuarse en Alcoy.\"",
+        "detail": "Presupuesto claro por WhatsApp desde el principio y un ambiente tranquilo que transmite mucha confianza.",
+        "author": "Pau Valor",
+        "initials": "PV",
+        "style": "New School"
+      },
+      {
+        "quote": "\"Era mi primer tatuaje grande y estaba nervioso, pero en Aguja Verde te hacen sentir en casa desde que entras.\"",
+        "detail": "Cuidan cada detalle antes, durante y después de la sesión. Sin duda repetiré para el próximo proyecto.",
+        "author": "Carla Sempere",
+        "initials": "CS",
+        "style": "Ilustración"
+      }
+    ]
+  },
+  "faq": [
+    {
+      "question": "¿Cómo funciona la señal para reservar cita?",
+      "answer": "Para bloquear día y cabina en Aguja Verde Tattoo solicitamos una señal previa (por Bizum, tarjeta o en el estudio) que se descuenta íntegramente del precio final del tatuaje. Si necesitas cambiar la fecha, avísanos con al menos 48 horas de antelación."
+    },
+    {
+      "question": "¿Qué cuidados debo seguir después de tatuarme?",
+      "answer": "Al terminar colocamos un parche protector transpirable o film según la pieza y te entregamos las pautas completas: lavado con jabón neutro, hidratación ligera sin exceso, evitar sol directo, piscina o mar durante 15 días y no rascar las costras."
+    },
+    {
+      "question": "¿Cuál es la edad mínima para tatuarse?",
+      "answer": "La edad mínima en nuestro estudio es de 18 años cumplidos, presentando DNI, NIE o pasaporte en vigor el día de la sesión. No realizamos tatuajes a menores."
+    },
+    {
+      "question": "¿Qué estilos trabajáis y hacéis diseños freehand?",
+      "answer": "Nos especializamos en Blackwork, Lettering, Freehand (mano alzada adaptado a tu anatomía), New School e Ilustración. Cada diseño se crea de forma personalizada a partir de tu idea y conversación previa."
+    },
+    {
+      "question": "¿Cómo puedo pedir presupuesto por WhatsApp?",
+      "answer": "Escríbenos al +34 644 06 84 58 indicando tu idea o estilo, la zona del cuerpo, el tamaño aproximado en centímetros y 1 o 2 fotos de referencia para valorarlo y darte cita en nuestro estudio de Alcoy."
+    }
+  ],
+  "triage": {
+    "styles": ["Blackwork", "Lettering", "Freehand", "New School", "Ilustración", "A consultar"],
+    "slots": [
+      { "label": "Flexible", "value": "Flexible", "default": true },
+      { "label": "Mañana", "value": "Mañana (10:00–14:00)", "default": false },
+      { "label": "Tarde", "value": "Tarde (16:00–20:00)", "default": false }
+    ]
+  }
+}

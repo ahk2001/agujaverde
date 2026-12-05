@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AGUJA VERDE TATTOO — Estudio de Tatuajes en Alcoy (Alicante)</title>
+  <meta name="description" content="Aguja Verde Tattoo en Alcoy (Santa Rosa, 03802). Especialistas en Blackwork, Lettering, Freehand y New School con diseños personalizados bajo protocolo sanitario homologado." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffffff'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="is-preloading">
+  <!-- Preloader Backdrop -->
+  <div id="site-preloader" class="site-preloader" role="status" aria-live="polite" aria-label="Cargando Aguja Verde">
+    <div class="preloader-track" aria-hidden="true">
+      <div id="preloader-bar" class="preloader-bar"></div>
+    </div>
+  </div>
+
+  <!-- SVG Filters for Hallucinogenic RGB Chromatic Split & Light Liquid Wave -->
+  <svg class="hero-svg-filters" aria-hidden="true">
+    <defs>
+      <filter id="liquid-wave" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence
+          type="fractalNoise"
+          baseFrequency="0.007 0.014"
+          numOctaves="1"
+          seed="2"
+          result="noise"
+        >
+          <animate
+            attributeName="baseFrequency"
+            dur="12s"
+            values="0.006 0.013;0.011 0.021;0.006 0.013"
+            repeatCount="indefinite"
+          />
+        </feTurbulence>
+        <feDisplacementMap
+          in="SourceGraphic"
+          in2="noise"
+          scale="14"
+          xChannelSelector="R"
+          yChannelSelector="G"
+        />
+      </filter>
+      <filter id="chroma-red" color-interpolation-filters="sRGB">
+        <feColorMatrix
+          type="matrix"
+          values="1 0 0 0 0
+                  0 0.25 0 0 0
+                  0 0 0 0 0
+                  0 0 0 1 0"
+        />
+      </filter>
+      <filter id="chroma-cyan" color-interpolation-filters="sRGB">
+        <feColorMatrix
+          type="matrix"
+          values="0 0 0 0 0
+                  0 0.85 0 0 0
+                  0 0 1 0 0
+                  0 0 0 1 0"
+        />
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- Header -->
+  <header id="site-header" class="site-header">
+    <div class="site-header-inner">
+      <a href="#hero" class="brand-mark bold-m" aria-label="Aguja Verde inicio">Aguja Verde</a>
+
+      <a href="#hero" class="header-center-logo heading-4" aria-label="Aguja Verde — Volver arriba">Aguja Verde</a>
+
+      <a
+        href="https://wa.me/34644068458?text=Hola%20Aguja%20Verde%20Tattoo%2C%20quiero%20pedir%20presupuesto%20para%20un%20tatuaje."
+        target="_blank"
+        rel="noopener noreferrer"
+        class="nav-toggle"
+      >
+        <span class="nav-toggle-label regular-s">Presupuesto</span>
+      </a>
+
+      <nav id="site-nav" class="site-nav" aria-label="Navegación principal">
+        <a href="#trabajos" class="nav-link regular-s">Trabajos</a>
+        <a href="#equipo" class="nav-link regular-s">Equipo</a>
+        <a href="#contacto" class="nav-link regular-s">Contacto</a>
+        <a
+          href="https://wa.me/34644068458?text=Hola%20Aguja%20Verde%20Tattoo%2C%20quiero%20pedir%20presupuesto%20para%20un%20tatuaje."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="nav-link regular-s text-primary"
+        >
+          Presupuesto
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. Hero (Minimalist Centered + Hallucinogenic Background) -->
+    <section id="hero" class="hero">
+      <div class="hero-bg" aria-hidden="true">
+        <div class="hero-layer hero-layer-base"></div>
+        <div class="hero-layer hero-layer-echo"></div>
+        <div class="hero-layer hero-layer-red"></div>
+        <div class="hero-layer hero-layer-cyan"></div>
+        <div class="hero-focus-reveal"></div>
+        <div class="hero-spotlight"></div>
+        <div class="hero-vignette"></div>
+      </div>
+
+      <div class="hero-inner">
+        <div class="hero-bottom-bar">
+          <h1 id="hero-morph-title" class="hero-title-minimal" aria-label="Aguja Verde">
+            <span class="hero-title-text" aria-hidden="true">
+              <span class="hero-word"><span class="hero-char">A</span><span class="hero-char">g</span><span class="hero-char">u</span><span class="hero-char">j</span><span class="hero-char">a</span></span><span class="hero-char hero-char-space">&nbsp;</span><span class="hero-word"><span class="hero-char">V</span><span class="hero-char">e</span><span class="hero-char">r</span><span class="hero-char">d</span><span class="hero-char">e</span></span>
+            </span>
+          </h1>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Portfólio / Galeria (Full-Width Editorial Bands) -->
+    <section id="trabajos" class="section section-works">
+      <div class="works-intro">
+        <div class="container">
+          <div class="works-intro-grid reveal">
+            <div class="works-intro-meta">
+              <span class="works-kicker">(TRABAJOS)</span>
+              <div class="works-index-line">
+                <span class="works-index-num">02</span>
+                <span class="works-index-label">INSTAGRAM @AGUJAVERDETATTOO</span>
+              </div>
+            </div>
+
+            <div class="works-intro-body">
+              <h2 class="works-statement">
+                Piezas únicas <span>sin filtros ni retoques.</span> Blackwork sólido, lettering afilado y freehand pensado <span>para tu piel.</span>
+              </h2>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tattoo-bands">
+        <button
+          type="button"
+          class="tattoo-card tattoo-band"
+          data-category="blackwork"
+          data-lightbox-src="assets/images/tattoo-01.jpg"
+          data-lightbox-alt="Tatuaje blackwork y dotwork de araña rúnica con estrellas en antebrazo"
+          data-title="Araña rúnica"
+          data-artist="Üelos"
+          data-style="Blackwork &amp; Dotwork · Antebrazo"
+        >
+          <div class="tattoo-band-bg" aria-hidden="true">
+            <img src="assets/images/tattoo-01.jpg" alt="" />
+          </div>
+          <div class="tattoo-band-inner">
+            <span class="tattoo-band-title">Araña rúnica</span>
+            <div class="tattoo-band-media">
+              <img src="assets/images/tattoo-01.jpg" alt="Tatuaje blackwork y dotwork de araña rúnica con estrellas en antebrazo" />
+            </div>
+            <span class="tattoo-band-year">2025</span>
+          </div>
+          <span class="tattoo-band-caption">BLACKWORK / ÜELOS · ANTEBRAZO · DOTWORK Y TRAZO SÓLIDO — ARAÑA RÚNICA</span>
+        </button>
+
+        <button
+          type="button"
+          class="tattoo-card tattoo-band"
+          data-category="lettering"
+          data-lightbox-src="assets/images/tattoo-02.jpg"
+          data-lightbox-alt="Tatuaje de lettering blackwork con degradado en rojo carmesí integrado en hombro"
+          data-title="Lettering en negro y rojo"
+          data-artist="Üelos"
+          data-style="Lettering &amp; Blackwork · Hombro"
+        >
+          <div class="tattoo-band-bg" aria-hidden="true">
+            <img src="assets/images/tattoo-02.jpg" alt="" />
+          </div>
+          <div class="tattoo-band-inner">
+            <span class="tattoo-band-title">Lettering en negro y rojo</span>
+            <div class="tattoo-band-media">
+              <img src="assets/images/tattoo-02.jpg" alt="Tatuaje de lettering blackwork con degradado en rojo carmesí integrado en hombro" />
+            </div>
+            <span class="tattoo-band-year">2025</span>
+          </div>
+          <span class="tattoo-band-caption">LETTERING / ÜELOS · HOMBRO · NEGRO SÓLIDO Y DEGRADADO CARMESÍ — COMPOSICIÓN INTEGRADA</span>
+        </button>
+
+        <button
+          type="button"
+          class="tattoo-card tattoo-band"
+          data-category="freehand"
+          data-lightbox-src="assets/images/tattoo-03.jpg"
+          data-lightbox-alt="Tatuaje freehand ilustrativo de ninfa del bosque con sombrero de seta en muslo"
+          data-title="Ninfa del bosque"
+          data-artist="Üelos"
+          data-style="Freehand Ilustrativo · Muslo"
+        >
+          <div class="tattoo-band-bg" aria-hidden="true">
+            <img src="assets/images/tattoo-03.jpg" alt="" />
+          </div>
+          <div class="tattoo-band-inner">
+            <span class="tattoo-band-title">Ninfa del bosque</span>
+            <div class="tattoo-band-media">
+              <img src="assets/images/tattoo-03.jpg" alt="Tatuaje freehand ilustrativo de ninfa del bosque con sombrero de seta en muslo" />
+            </div>
+            <span class="tattoo-band-year">2025</span>
+          </div>
+          <span class="tattoo-band-caption">FREEHAND / ÜELOS · MUSLO · ILUSTRACIÓN EN PUNTILLISMO Y SOMBRAS SUAVES</span>
+        </button>
+
+        <button
+          type="button"
+          class="tattoo-card tattoo-band"
+          data-category="freehand"
+          data-lightbox-src="assets/images/tattoo-04.jpg"
+          data-lightbox-alt="Tatuaje blackwork freehand adaptado a la lateral de la cabeza y cuello"
+          data-title="Flujo craneal"
+          data-artist="Üelos"
+          data-style="Blackwork Freehand · Cabeza"
+        >
+          <div class="tattoo-band-bg" aria-hidden="true">
+            <img src="assets/images/tattoo-04.jpg" alt="" />
+          </div>
+          <div class="tattoo-band-inner">
+            <span class="tattoo-band-title">Flujo craneal</span>
+            <div class="tattoo-band-media">
+              <img src="assets/images/tattoo-04.jpg" alt="Tatuaje blackwork freehand adaptado a la lateral de la cabeza y cuello" />
+            </div>
+            <span class="tattoo-band-year">2025</span>
+          </div>
+          <span class="tattoo-band-caption">FREEHAND / ÜELOS · CABEZA Y CUELLO · TRAZO ORGÁNICO A MANO ALZADA</span>
+        </button>
+      </div>
+
+      <a
+        href="https://www.instagram.com/agujaverdetattoo/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="works-all-bar reveal"
+      >
+        <span class="works-all-text">Ver más trabajos en @agujaverdetattoo <sup>(4)</sup></span>
+        <svg class="icon works-all-arrow" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M5 12h14M13 6l6 6-6 6" />
+        </svg>
+      </a>
+    </section>
+
+    <!-- 3. O Tatuador (Artista residente — Fullscreen) -->
+    <section id="equipo" class="section artist-fullscreen reveal">
+      <div class="artist-fullscreen-media">
+        <img
+          src="assets/images/artist-01.png"
+          alt="Üelos tatuando en cabina privada en Aguja Verde Tattoo Alcoy"
+          class="artist-fullscreen-img"
+        />
+      </div>
+      <div class="artist-fullscreen-overlay">
+        <div class="artist-fullscreen-meta">
+          <span class="eyebrow bold-s">Artista residente</span>
+          <h2 class="artist-fullscreen-name">Üelos</h2>
+          <p class="artist-fullscreen-role">Blackwork, Lettering &amp; Freehand</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Portfólio em Destaque (Piezas en detalle — Formato Split Interativo) -->
+    <section id="destacados" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow bold-s">Archivo técnico · Sin filtros</span>
+          <h2 class="heading-2">Piezas en detalle</h2>
+        </div>
+
+        <div class="showcase-layout reveal">
+          <div class="showcase-list" role="tablist" aria-label="Seleccionar pieza destacada">
+            <button
+              type="button"
+              class="showcase-item is-active"
+              role="tab"
+              aria-selected="true"
+              data-showcase-src="assets/images/tattoo-05.jpg"
+              data-showcase-alt="Tatuaje ilustrativo de pez Koi en blanco y negro con sombreado de arrastre en antebrazo"
+              data-showcase-title="Pez Koi en black &amp; grey"
+              data-showcase-desc="Pieza dinámica adaptada al antebrazo combinando línea firme, textura de escamas y degradados suaves en tinta negra sin saturar la piel."
+              data-showcase-artist="Üelos"
+              data-showcase-zone="Antebrazo"
+              data-showcase-duration="1 sesión · Black &amp; Grey"
+            >
+              <div class="showcase-item-left">
+                <span class="showcase-index">01</span>
+                <div class="stack-sm">
+                  <span class="bold-m">Pez Koi ilustrativo</span>
+                  <span class="regular-s">Ilustración · Üelos</span>
+                </div>
+              </div>
+              <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </button>
+
+            <button
+              type="button"
+              class="showcase-item"
+              role="tab"
+              aria-selected="false"
+              data-showcase-src="assets/images/tattoo-06.jpg"
+              data-showcase-alt="Tatuaje estilo New School a todo color de ardilla ilustrada en brazo y hombro"
+              data-showcase-title="Ardilla ilustrada a color"
+              data-showcase-desc="Saturación limpia en tonos cálidos y naranjas, volumen expresivo en pelaje y brillos blancos contrastados con contorno sólido."
+              data-showcase-artist="Üelos"
+              data-showcase-zone="Hombro / Brazo"
+              data-showcase-duration="1 sesión · Full Color"
+            >
+              <div class="showcase-item-left">
+                <span class="showcase-index">02</span>
+                <div class="stack-sm">
+                  <span class="bold-m">Ardilla New School</span>
+                  <span class="regular-s">New School · Üelos</span>
+                </div>
+              </div>
+              <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </button>
+
+            <button
+              type="button"
+              class="showcase-item"
+              role="tab"
+              aria-selected="false"
+              data-showcase-src="assets/images/tattoo-07.jpg"
+              data-showcase-alt="Tatuaje de lettering gótico en tinta negra sólida bajo la rodilla"
+              data-showcase-title="Caligrafía gótica bajo rodilla"
+              data-showcase-desc="Construcción caligráfica simétrica diseñada para acompañar la articulación de la rodilla con negros compactos y finos hilos de telaraña."
+              data-showcase-artist="Üelos"
+              data-showcase-zone="Rodilla / Pierna"
+              data-showcase-duration="1 sesión · Blackwork"
+            >
+              <div class="showcase-item-left">
+                <span class="showcase-index">03</span>
+                <div class="stack-sm">
+                  <span class="bold-m">Lettering en rodilla</span>
+                  <span class="regular-s">Lettering · Üelos</span>
+                </div>
+              </div>
+              <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </button>
+
+            <button
+              type="button"
+              class="showcase-item"
+              role="tab"
+              aria-selected="false"
+              data-showcase-src="assets/images/tattoo-08.jpg"
+              data-showcase-alt="Tatuaje de cyber-lettering gótico en negro sólido sobre el abdomen superior"
+              data-showcase-title="Pieza simétrica en abdomen"
+              data-showcase-desc="Lettering orgánico de gran formato trazado sobre la curvatura del torso, equilibrando remates afilados, rellenos sólidos y detalles en línea fina."
+              data-showcase-artist="Üelos"
+              data-showcase-zone="Abdomen superior"
+              data-showcase-duration="1 sesión · Blackwork"
+            >
+              <div class="showcase-item-left">
+                <span class="showcase-index">04</span>
+                <div class="stack-sm">
+                  <span class="bold-m">Cyber-lettering abdominal</span>
+                  <span class="regular-s">Lettering · Üelos</span>
+                </div>
+              </div>
+              <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </button>
+          </div>
+
+          <article class="showcase-stage">
+            <div class="showcase-media">
+              <img
+                id="showcase-image"
+                src="assets/images/tattoo-05.jpg"
+                alt="Tatuaje ilustrativo de pez Koi en blanco y negro con sombreado de arrastre en antebrazo"
+              />
+            </div>
+
+            <div class="showcase-caption">
+              <div class="stack-sm">
+                <h3 id="showcase-title" class="heading-3">Pez Koi en black &amp; grey</h3>
+              </div>
+
+              <div class="showcase-specs">
+                <div class="stack-sm">
+                  <span class="bold-s text-secondary">Artista</span>
+                  <span id="showcase-artist" class="bold-m">Üelos</span>
+                </div>
+                <div class="stack-sm">
+                  <span class="bold-s text-secondary">Zona</span>
+                  <span id="showcase-zone" class="bold-m">Antebrazo</span>
+                </div>
+                <div class="stack-sm">
+                  <span class="bold-s text-secondary">Sesión</span>
+                  <span id="showcase-duration" class="bold-m">1 sesión · Black &amp; Grey</span>
+                </div>
+              </div>
+
+              <div class="cluster">
+                <a
+                  id="showcase-whatsapp"
+                  href="https://wa.me/34644068458?text=Hola%20Aguja%20Verde%2C%20quiero%20un%20presupuesto%20similar%20a%20%22Pez%20Koi%20en%20black%20%26%20grey%22%20de%20%C3%9Celos."
+                  data-ref-title="Pez Koi en black &amp; grey"
+                  data-ref-artist="Üelos"
+                  data-ref-zone="Antebrazo"
+                  data-ref-style="Blackwork / Ilustración"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-primary"
+                >
+                  <span>Quiero algo similar</span>
+                  <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 12h14M13 6l6 6-6 6" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Como Funciona o Orçamento (Proceso) -->
+    <section id="proceso" class="section section-surface">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow bold-s">Sin formularios largos</span>
+          <h2 class="heading-2">Cómo funciona el presupuesto</h2>
+          <p class="regular-m">
+            Tres pasos directos por WhatsApp para valorar tu idea, asignarte al artista adecuado y cerrar tu cita.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="step-card reveal">
+            <span class="step-number">01</span>
+            <h3 class="heading-3">Envía tu idea y tamaño por WhatsApp</h3>
+            <p class="regular-m">
+              Cuéntanos qué quieres tatuarte, la zona del cuerpo, el tamaño aproximado en cm y 1 o 2 fotos de referencia.
+            </p>
+          </article>
+
+          <article class="step-card reveal">
+            <span class="step-number">02</span>
+            <h3 class="heading-3">Recibe el presupuesto y agenda</h3>
+            <p class="regular-m">
+              Te respondemos en menos de 24h con precio cerrado, duración estimada y fechas libres para reservar con señal.
+            </p>
+          </article>
+
+          <article class="step-card reveal">
+            <span class="step-number">03</span>
+            <h3 class="heading-3">Sesión en el estudio</h3>
+            <p class="regular-m">
+              Revisamos el diseño final juntos sobre tu piel antes de empezar, tatuamos en cabina privada y te explicamos el cuidado.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Avaliações (Reseñas) -->
+    <section id="resenas" class="section section-reviews">
+      <div class="reviews-sticky-stage" aria-hidden="false">
+        <div class="reviews-stage-bg" aria-hidden="true"></div>
+        <div class="reviews-hero-copy">
+          <h2 class="reviews-hero-title">Clientes que confían en nuestra tinta.</h2>
+          <p class="reviews-hero-sub">
+            Opiniones reales en Alcoy sobre el trato cercano, la higiene del estudio y la cicatrización de cada pieza.
+          </p>
+        </div>
+      </div>
+
+      <div class="container reviews-flow-wrap">
+        <div class="reviews-flow">
+          <article class="review-card">
+            <div class="stack-md">
+              <div class="review-stars" aria-label="5 de 5 estrellas">
+                <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+              </div>
+              <p class="review-quote">
+                &quot;Me hice una pieza de lettering y blackwork con Üelos y el diseño a medida quedó clavado a la anatomía.&quot;
+              </p>
+              <p class="review-detail">
+                Estudio súper limpio en Santa Rosa, material abierto delante de ti y cero prisas desde el primer trazo.
+              </p>
+            </div>
+            <div class="review-author">
+              <span class="review-avatar" aria-hidden="true">MF</span>
+              <div class="review-author-meta">
+                <span class="bold-m">Marc Ferrándiz</span>
+                <span class="regular-s">Blackwork &amp; Lettering</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="review-card">
+            <div class="stack-md">
+              <div class="review-stars" aria-label="5 de 5 estrellas">
+                <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+              </div>
+              <p class="review-quote">
+                &quot;Vine por un diseño freehand y me sorprendió la precisión y la soltura al dibujarlo directo sobre la piel.&quot;
+              </p>
+              <p class="review-detail">
+                Asesoramiento honesto con el tamaño y la colocación, además de una curación rapidísima siguiendo sus pautas.
+              </p>
+            </div>
+            <div class="review-author">
+              <span class="review-avatar" aria-hidden="true">NG</span>
+              <div class="review-author-meta">
+                <span class="bold-m">Nuria Gisbert</span>
+                <span class="regular-s">Freehand</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="review-card">
+            <div class="stack-md">
+              <div class="review-stars" aria-label="5 de 5 estrellas">
+                <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+              </div>
+              <p class="review-quote">
+                &quot;Color vivo y línea impecable en mi pieza New School. De los mejores sitios para tatuarse en Alcoy.&quot;
+              </p>
+              <p class="review-detail">
+                Presupuesto claro por WhatsApp desde el principio y un ambiente tranquilo que transmite mucha confianza.
+              </p>
+            </div>
+            <div class="review-author">
+              <span class="review-avatar" aria-hidden="true">PV</span>
+              <div class="review-author-meta">
+                <span class="bold-m">Pau Valor</span>
+                <span class="regular-s">New School</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="review-card">
+            <div class="stack-md">
+              <div class="review-stars" aria-label="5 de 5 estrellas">
+                <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+              </div>
+              <p class="review-quote">
+                &quot;Era mi primer tatuaje grande y estaba nervioso, pero en Aguja Verde te hacen sentir en casa desde que entras.&quot;
+              </p>
+              <p class="review-detail">
+                Cuidan cada detalle antes, durante y después de la sesión. Sin duda repetiré para el próximo proyecto.
+              </p>
+            </div>
+            <div class="review-author">
+              <span class="review-avatar" aria-hidden="true">CS</span>
+              <div class="review-author-meta">
+                <span class="bold-m">Carla Sempere</span>
+                <span class="regular-s">Ilustración</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Perguntas Frequentes (FAQ) -->
+    <section id="faq" class="section section-surface">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow bold-s">Dudas frecuentes</span>
+          <h2 class="heading-2">Preguntas frecuentes</h2>
+        </div>
+
+        <div class="faq-list reveal">
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="true">
+              <span class="bold-m">¿Cómo funciona la señal para reservar cita?</span>
+              <svg class="icon icon-md faq-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 5v14M5 12h14" />
+              </svg>
+            </button>
+            <div class="faq-panel is-open">
+              <p class="regular-m">
+                Para bloquear día y cabina en Aguja Verde Tattoo solicitamos una señal previa (por Bizum, tarjeta o en el estudio) que se descuenta íntegramente del precio final del tatuaje. Si necesitas cambiar la fecha, avísanos con al menos 48 horas de antelación.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span class="bold-m">¿Qué cuidados debo seguir después de tatuarme?</span>
+              <svg class="icon icon-md faq-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 5v14M5 12h14" />
+              </svg>
+            </button>
+            <div class="faq-panel">
+              <p class="regular-m">
+                Al terminar colocamos un parche protector transpirable o film según la pieza y te entregamos las pautas completas: lavado con jabón neutro, hidratación ligera sin exceso, evitar sol directo, piscina o mar durante 15 días y no rascar las costras.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span class="bold-m">¿Cuál es la edad mínima para tatuarse?</span>
+              <svg class="icon icon-md faq-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 5v14M5 12h14" />
+              </svg>
+            </button>
+            <div class="faq-panel">
+              <p class="regular-m">
+                La edad mínima en nuestro estudio es de 18 años cumplidos, presentando DNI, NIE o pasaporte en vigor el día de la sesión. No realizamos tatuajes a menores.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span class="bold-m">¿Qué estilos trabajáis y hacéis diseños freehand?</span>
+              <svg class="icon icon-md faq-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 5v14M5 12h14" />
+              </svg>
+            </button>
+            <div class="faq-panel">
+              <p class="regular-m">
+                Nos especializamos en Blackwork, Lettering, Freehand (mano alzada adaptado a tu anatomía), New School e Ilustración. Cada diseño se crea de forma personalizada a partir de tu idea y conversación previa.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span class="bold-m">¿Cómo puedo pedir presupuesto por WhatsApp?</span>
+              <svg class="icon icon-md faq-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 5v14M5 12h14" />
+              </svg>
+            </button>
+            <div class="faq-panel">
+              <p class="regular-m">
+                Escríbenos al +34 644 06 84 58 indicando tu idea o estilo, la zona del cuerpo, el tamaño aproximado en centímetros y 1 o 2 fotos de referencia para valorarlo y darte cita en nuestro estudio de Alcoy.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Localização e Contato (Contacto) -->
+    <section id="contacto" class="section">
+      <div class="container">
+        <div class="split-layout">
+          <div class="stack-lg reveal">
+            <div>
+              <span class="eyebrow bold-s">Visítanos o escríbenos</span>
+              <h2 class="heading-2">Ubicación y contacto</h2>
+            </div>
+
+            <div class="contact-meta-list">
+              <div class="contact-meta-row">
+                <span class="bold-s text-secondary">Dirección exacta</span>
+                <span class="bold-m">Carrer Gregori Casasempere Juan · Santa Rosa, 03802 Alcoy (Alicante)</span>
+              </div>
+              <div class="contact-meta-row">
+                <span class="bold-s text-secondary">Horario de atención</span>
+                <span class="bold-m">Lunes a Sábado · 10:00 a 20:00 (con cita previa)</span>
+              </div>
+              <div class="contact-meta-row">
+                <span class="bold-s text-secondary">Teléfono / WhatsApp</span>
+                <span class="bold-m">+34 644 06 84 58</span>
+              </div>
+            </div>
+
+            <div class="cluster">
+              <a
+                href="https://wa.me/34644068458?text=Hola%20Aguja%20Verde%20Tattoo%2C%20quiero%20pedir%20presupuesto%20para%20un%20tatuaje."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-primary"
+              >
+                <span>Pedir presupuesto por WhatsApp</span>
+                <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="map-frame reveal">
+            <iframe
+              title="Mapa de ubicación de Aguja Verde en Alcoy"
+              src="https://www.google.com/maps?q=Aguja+Verde+Tattoo%2C+Carrer+Gregori+Casasempere+Juan%2C+Alcoi%2C+Alicante%2C+Espa%C3%B1a&output=embed"
+             
+              referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Rodapé (Footer) -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="stack-sm">
+        <span class="heading-4">Aguja Verde · Estudio de Tatuajes</span>
+        <span class="regular-s">Carrer Gregori Casasempere Juan, Santa Rosa, 03802 Alcoy, Alicante, España · © 2026 Aguja Verde Tattoo</span>
+      </div>
+
+      <div class="footer-legal-links">
+        <button type="button" class="nav-link bold-s btn-link" data-legal="aviso">Aviso Legal</button>
+        <button type="button" class="nav-link bold-s btn-link" data-legal="privacidad">Política de Privacidad</button>
+        <a
+          href="https://www.instagram.com/agujaverdetattoo/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-icon"
+          aria-label="Instagram de Aguja Verde"
+        >
+          <svg class="icon icon-md" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" />
+            <circle cx="12" cy="12" r="4" />
+            <circle cx="17.5" cy="6.5" r="0.8" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Fullscreen Lightbox -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Visor de tatuajes">
+    <div class="lightbox-top">
+      <span id="lightbox-counter" class="bold-s text-secondary">01 / 04</span>
+      <button id="lightbox-close" type="button" class="btn-icon" aria-label="Cerrar visor">
+        <svg class="icon icon-md" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
+    </div>
+
+    <div id="lightbox-stage" class="lightbox-stage">
+      <button id="lightbox-prev" type="button" class="btn-icon lightbox-nav lightbox-prev" aria-label="Trabajo anterior">
+        <svg class="icon icon-md" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M15 6l-6 6 6 6" />
+        </svg>
+      </button>
+
+      <img id="lightbox-image" class="lightbox-image" src="" alt="" />
+
+      <button id="lightbox-next" type="button" class="btn-icon lightbox-nav lightbox-next" aria-label="Siguiente trabajo">
+        <svg class="icon icon-md" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M9 6l6 6-6 6" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="lightbox-bottom">
+      <div class="stack-sm">
+        <span id="lightbox-title" class="bold-m"></span>
+        <span id="lightbox-meta" class="regular-s"></span>
+      </div>
+
+      <a
+        id="lightbox-whatsapp"
+        href="https://wa.me/34644068458"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn-primary"
+      >
+        <span>Quiero algo similar</span>
+        <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M5 12h14M13 6l6 6-6 6" />
+        </svg>
+      </a>
+    </div>
+  </div>
+
+  <!-- Legal Info Modal (Aviso Legal / Política de Privacidad) -->
+  <div id="legal-modal" class="legal-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="legal-modal-title">
+    <div class="legal-modal-card">
+      <div class="legal-modal-header">
+        <h3 id="legal-modal-title" class="heading-3"></h3>
+        <button id="legal-modal-close" type="button" class="btn-icon" aria-label="Cerrar aviso legal">
+          <svg class="icon icon-md" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+      </div>
+      <div id="legal-modal-body" class="stack-md regular-m"></div>
+    </div>
+  </div>
+
+  <!-- WhatsApp Triage Modal -->
+  <div id="triage-modal" class="triage-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="triage-modal-title">
+    <div class="triage-modal-card">
+      <div class="triage-modal-header">
+        <div class="stack-sm">
+          <div class="triage-step-meta">
+            <span class="eyebrow bold-s">Triaje rápido</span>
+            <span id="triage-step-counter" class="triage-step-counter bold-s">01 / 04</span>
+          </div>
+          <h3 id="triage-modal-title" class="heading-3">Estilo y zona</h3>
+        </div>
+        <button id="triage-modal-close" type="button" class="btn-icon" aria-label="Cerrar triaje">
+          <svg class="icon icon-md" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="triage-progress" aria-hidden="true">
+        <div id="triage-progress-bar" class="triage-progress-bar"></div>
+      </div>
+
+      <form id="triage-form" class="triage-form" novalidate>
+        <!-- Paso 1: Estilo y Zona -->
+        <div class="triage-step is-active" data-triage-step="1">
+          <div class="triage-group">
+            <span class="triage-label bold-s">Estilo del tatuaje <span class="text-secondary">(obligatorio)</span></span>
+            <div class="triage-chips" data-triage-group="style" role="radiogroup" aria-label="Estilo del tatuaje">
+              <button type="button" class="triage-chip" data-value="Blackwork" aria-checked="false" role="radio">Blackwork</button>
+              <button type="button" class="triage-chip" data-value="Lettering" aria-checked="false" role="radio">Lettering</button>
+              <button type="button" class="triage-chip" data-value="Freehand" aria-checked="false" role="radio">Freehand</button>
+              <button type="button" class="triage-chip" data-value="New School" aria-checked="false" role="radio">New School</button>
+              <button type="button" class="triage-chip" data-value="Ilustración" aria-checked="false" role="radio">Ilustración</button>
+              <button type="button" class="triage-chip" data-value="A consultar" aria-checked="false" role="radio">A consultar</button>
+            </div>
+          </div>
+
+          <div class="triage-group">
+            <span class="triage-label bold-s">Zona del cuerpo <span class="text-secondary">(obligatorio)</span></span>
+            <div class="triage-chips" data-triage-group="zone" role="radiogroup" aria-label="Zona del cuerpo">
+              <button type="button" class="triage-chip" data-value="Antebrazo" aria-checked="false" role="radio">Antebrazo</button>
+              <button type="button" class="triage-chip" data-value="Brazo / Hombro" aria-checked="false" role="radio">Brazo / Hombro</button>
+              <button type="button" class="triage-chip" data-value="Pierna / Gemelo" aria-checked="false" role="radio">Pierna / Gemelo</button>
+              <button type="button" class="triage-chip" data-value="Espalda / Pecho" aria-checked="false" role="radio">Espalda / Pecho</button>
+              <button type="button" class="triage-chip" data-value="Mano / Cuello" aria-checked="false" role="radio">Mano / Cuello</button>
+              <button type="button" class="triage-chip" data-value="Otra zona" aria-checked="false" role="radio">Otra zona</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Paso 2: Tamaño, Tinta y Artista -->
+        <div class="triage-step" data-triage-step="2" hidden>
+          <div class="triage-group">
+            <span class="triage-label bold-s">Tamaño aproximado</span>
+            <div class="triage-chips" data-triage-group="size" role="radiogroup" aria-label="Tamaño aproximado">
+              <button type="button" class="triage-chip" data-value="Mini (< 5 cm)" aria-checked="false" role="radio">Mini (&lt; 5 cm)</button>
+              <button type="button" class="triage-chip" data-value="Pequeño (5–10 cm)" aria-checked="false" role="radio">5–10 cm</button>
+              <button type="button" class="triage-chip" data-value="Mediano (10–20 cm)" aria-checked="false" role="radio">10–20 cm</button>
+              <button type="button" class="triage-chip" data-value="Grande (+20 cm)" aria-checked="false" role="radio">+20 cm</button>
+            </div>
+          </div>
+
+          <div class="triage-group">
+            <span class="triage-label bold-s">Tinta / Acabado</span>
+            <div class="triage-chips" data-triage-group="ink" role="radiogroup" aria-label="Tinta o acabado">
+              <button type="button" class="triage-chip is-selected" data-value="Negro y gris" aria-checked="true" role="radio">Negro y gris</button>
+              <button type="button" class="triage-chip" data-value="Línea fina" aria-checked="false" role="radio">Línea fina</button>
+              <button type="button" class="triage-chip" data-value="Con color" aria-checked="false" role="radio">Con color</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Paso 3: Fecha y Detalles -->
+        <div class="triage-step" data-triage-step="3" hidden>
+          <div class="triage-row-2">
+            <div class="triage-group">
+              <span id="triage-date-label" class="triage-label bold-s">Fecha deseada</span>
+              <div class="triage-date-field">
+                <input id="triage-date" type="hidden" value="" />
+                <button
+                  type="button"
+                  id="triage-date-trigger"
+                  class="triage-input triage-date-trigger"
+                  aria-labelledby="triage-date-label"
+                  aria-expanded="false"
+                  aria-haspopup="dialog"
+                >
+                  <span id="triage-date-display" class="triage-date-placeholder">Seleccionar fecha</span>
+                  <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="3" y="4" width="18" height="17" />
+                    <path d="M16 2v4M8 2v4M3 10h18" />
+                  </svg>
+                </button>
+
+                <div id="triage-calendar" class="triage-calendar-popover" role="dialog" aria-label="Elegir fecha" hidden>
+                  <div class="triage-cal-header">
+                    <button type="button" id="triage-cal-prev" class="triage-cal-nav" aria-label="Mes anterior">
+                      <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M15 6l-6 6 6 6" />
+                      </svg>
+                    </button>
+                    <span id="triage-cal-month" class="bold-s"></span>
+                    <button type="button" id="triage-cal-next" class="triage-cal-nav" aria-label="Mes siguiente">
+                      <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M9 6l6 6-6 6" />
+                      </svg>
+                    </button>
+                  </div>
+                  <div class="triage-cal-weekdays" aria-hidden="true">
+                    <span>L</span><span>M</span><span>X</span><span>J</span><span>V</span><span>S</span><span>D</span>
+                  </div>
+                  <div id="triage-cal-grid" class="triage-cal-grid" role="grid"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="triage-group">
+              <span class="triage-label bold-s">Franja horaria</span>
+              <div class="triage-chips" data-triage-group="slot" role="radiogroup" aria-label="Franja horaria">
+                <button type="button" class="triage-chip is-selected" data-value="Flexible" aria-checked="true" role="radio">Flexible</button>
+                <button type="button" class="triage-chip" data-value="Mañana (10:00–14:00)" aria-checked="false" role="radio">Mañana</button>
+                <button type="button" class="triage-chip" data-value="Tarde (16:00–20:00)" aria-checked="false" role="radio">Tarde</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="triage-row-2">
+            <div class="triage-group">
+              <label for="triage-name" class="triage-label bold-s">Tu nombre</label>
+              <input id="triage-name" type="text" class="triage-input" placeholder="Ej. Laura Martínez" autocomplete="name" />
+            </div>
+
+            <div class="triage-group">
+              <label for="triage-notes" class="triage-label bold-s">Idea o detalles</label>
+              <input id="triage-notes" type="text" class="triage-input" placeholder="Ej. Tengo fotos de referencia..." />
+            </div>
+          </div>
+        </div>
+
+        <!-- Paso 4: Resumen y Envío -->
+        <div class="triage-step" data-triage-step="4" hidden>
+          <div class="triage-preview">
+            <span class="bold-s text-secondary">Mensaje listo para WhatsApp</span>
+            <p id="triage-preview-text" class="triage-preview-text regular-s"></p>
+          </div>
+          <p class="triage-hint regular-s text-secondary">
+            Al pulsar enviar se abrirá WhatsApp con tu mensaje ya redactado. Si tienes fotos de referencia, podrás adjuntarlas directamente en el chat.
+          </p>
+        </div>
+
+        <p id="triage-error" class="triage-error regular-s" role="alert" hidden></p>
+
+        <div class="triage-actions">
+          <button type="button" id="triage-prev" class="btn btn-ghost" hidden>Atrás</button>
+          <button type="button" id="triage-cancel" class="btn btn-ghost">Cancelar</button>
+          <button type="button" id="triage-next" class="btn btn-primary">
+            <span>Siguiente</span>
+            <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </button>
+          <button type="submit" id="triage-submit" class="btn btn-whatsapp" hidden>
+            <span>Enviar por WhatsApp</span>
+            <svg class="icon icon-sm" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>
