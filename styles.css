@@ -772,6 +772,8 @@ button {
   z-index: 0;
   overflow: hidden;
   pointer-events: none;
+  transform: translate3d(var(--hero-tx, 0px), var(--hero-ty, 0px), 0);
+  will-change: transform;
 }
 
 .section.reveal {
@@ -793,15 +795,17 @@ button {
 }
 
 .hero-layer-base {
-  filter: url(#liquid-wave) brightness(1.06) contrast(1.06);
+  filter: brightness(1.06) contrast(1.06);
   animation: heroBreath 11s ease-in-out infinite alternate;
+  will-change: transform;
 }
 
 .hero-layer-echo {
   opacity: 0.34;
   mix-blend-mode: lighten;
-  filter: blur(7px) contrast(1.25);
+  filter: blur(3px) contrast(1.2);
   animation: heroEcho 6.5s ease-in-out infinite alternate;
+  will-change: transform;
 }
 
 .hero-layer-red {
@@ -809,6 +813,7 @@ button {
   mix-blend-mode: screen;
   filter: url(#chroma-red);
   animation: heroDriftRed 7.2s ease-in-out infinite alternate;
+  will-change: transform;
 }
 
 .hero-layer-cyan {
@@ -816,6 +821,7 @@ button {
   mix-blend-mode: screen;
   filter: url(#chroma-cyan);
   animation: heroDriftCyan 8.4s ease-in-out infinite alternate;
+  will-change: transform;
 }
 
 .hero.is-offscreen .hero-layer {
@@ -823,44 +829,28 @@ button {
 }
 
 .hero-focus-reveal {
-  position: absolute;
-  inset: 0;
-  background-image: var(--hero-bg-image);
-  background-size: cover;
-  background-position: center center;
-  background-repeat: no-repeat;
-  filter: brightness(1.16) contrast(1.14) saturate(1.08);
-  opacity: 0;
-  pointer-events: none;
-  -webkit-mask-image: radial-gradient(
-    260px circle at var(--hero-px, 50%) var(--hero-py, 50%),
-    rgba(0, 0, 0, 1) 0%,
-    rgba(0, 0, 0, 0.85) 42%,
-    transparent 74%
-  );
-  mask-image: radial-gradient(
-    260px circle at var(--hero-px, 50%) var(--hero-py, 50%),
-    rgba(0, 0, 0, 1) 0%,
-    rgba(0, 0, 0, 0.85) 42%,
-    transparent 74%
-  );
-  transform: scale(1.04) translateZ(0);
-  transition: opacity 0.4s var(--ease-editorial);
+  display: none;
 }
 
 .hero-spotlight {
   position: absolute;
-  inset: 0;
+  top: 0;
+  left: 0;
+  width: 900px;
+  height: 900px;
+  border-radius: 50%;
   opacity: 0;
   pointer-events: none;
   mix-blend-mode: soft-light;
   background: radial-gradient(
-    480px circle at var(--hero-px, 50%) var(--hero-py, 50%),
-    rgba(255, 255, 255, 0.28) 0%,
-    rgba(255, 255, 255, 0.08) 40%,
-    transparent 72%
+    circle,
+    rgba(255, 255, 255, 0.34) 0%,
+    rgba(255, 255, 255, 0.12) 38%,
+    transparent 70%
   );
-  transition: opacity 0.45s var(--ease-editorial);
+  transform: translate3d(var(--hero-sx, -9999px), var(--hero-sy, -9999px), 0);
+  will-change: transform, opacity;
+  transition: opacity 0.35s var(--ease-editorial);
 }
 
 @media (hover: hover) and (pointer: fine) {

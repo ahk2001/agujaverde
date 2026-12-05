@@ -1449,45 +1449,84 @@
     if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
+    const SPOT_HALF = 450;
+    const PARALLAX_MAX = 14;
+
+    let heroRect = hero.getBoundingClientRect();
+    let targetX = heroRect.width * 0.5;
+    let targetY = heroRect.height * 0.5;
+    let currentX = targetX;
+    let currentY = targetY;
     let rafId = null;
-    let lastX = 0;
-    let lastY = 0;
 
-    const applyMove = () => {
-      rafId = null;
-      const rect = hero.getBoundingClientRect();
-      if (!rect.width || !rect.height) return;
-
-      const px = (((lastX - rect.left) / rect.width) * 100).toFixed(2);
-      const py = (((lastY - rect.top) / rect.height) * 100).toFixed(2);
-
-      heroBg.style.setProperty('--hero-px', `${px}%`);
-      heroBg.style.setProperty('--hero-py', `${py}%`);
+    const updateRect = () => {
+      heroRect = hero.getBoundingClientRect();
     };
+
+    const tick = () => {
+      rafId = null;
+      const dx = targetX - currentX;
+      const dy = targetY - currentY;
+
+      currentX += dx * 0.22;
+      currentY += dy * 0.22;
+
+      const sx = currentX - SPOT_HALF;
+      const sy = currentY - SPOT_HALF;
+
+      const nx = heroRect.width ? (currentX / heroRect.width - 0.5) * 2 : 0;
+      const ny = heroRect.height ? (currentY / heroRect.height - 0.5) * 2 : 0;
+      const tx = (-nx * PARALLAX_MAX).toFixed(2);
+      const ty = (-ny * PARALLAX_MAX).toFixed(2);
+
+      heroBg.style.setProperty('--hero-sx', `${sx.toFixed(1)}px`);
+      heroBg.style.setProperty('--hero-sy', `${sy.toFixed(1)}px`);
+      heroBg.style.setProperty('--hero-tx', `${tx}px`);
+      heroBg.style.setProperty('--hero-ty', `${ty}px`);
+
+      if (Math.abs(dx) > 0.35 || Math.abs(dy) > 0.35) {
+        rafId = window.requestAnimationFrame(tick);
+      }
+    };
+
+    const scheduleTick = () => {
+      if (rafId === null) {
+        rafId = window.requestAnimationFrame(tick);
+      }
+    };
+
+    window.addEventListener('resize', updateRect, { passive: true });
 
     hero.addEventListener('pointerenter', (e) => {
       if (e.pointerType !== 'mouse') return;
+      updateRect();
+      targetX = e.clientX - heroRect.left;
+      targetY = e.clientY - heroRect.top;
+      currentX = targetX;
+      currentY = targetY;
       hero.classList.add('is-hovering');
+      scheduleTick();
     });
 
     hero.addEventListener(
       'pointermove',
       (e) => {
         if (e.pointerType !== 'mouse') return;
-        lastX = e.clientX;
-        lastY = e.clientY;
+        targetX = e.clientX - heroRect.left;
+        targetY = e.clientY - heroRect.top;
         if (!hero.classList.contains('is-hovering')) {
           hero.classList.add('is-hovering');
         }
-        if (rafId === null) {
-          rafId = window.requestAnimationFrame(applyMove);
-        }
+        scheduleTick();
       },
       { passive: true }
     );
 
     hero.addEventListener('pointerleave', () => {
       hero.classList.remove('is-hovering');
+      targetX = heroRect.width * 0.5;
+      targetY = heroRect.height * 0.5;
+      scheduleTick();
     });
   };
 
