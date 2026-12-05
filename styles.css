@@ -800,7 +800,13 @@ button {
   will-change: transform;
 }
 
-.hero-layer-echo,
+.hero-layer-echo {
+  display: block;
+  opacity: 0.15;
+  animation: heroEcho 8s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
 .hero-layer-red,
 .hero-layer-cyan {
   display: none;
@@ -825,9 +831,10 @@ button {
   pointer-events: none;
   background: radial-gradient(
     circle,
-    rgba(255, 255, 255, 0.14) 0%,
-    rgba(255, 255, 255, 0.04) 40%,
-    transparent 70%
+    rgba(255, 255, 255, 0.17) 0%,
+    rgba(155, 215, 255, 0.06) 34%,
+    rgba(255, 110, 110, 0.035) 54%,
+    transparent 72%
   );
   transform: translate3d(var(--hero-sx, -9999px), var(--hero-sy, -9999px), 0);
   will-change: transform, opacity;
