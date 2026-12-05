@@ -800,28 +800,10 @@ button {
   will-change: transform;
 }
 
-.hero-layer-echo {
-  opacity: 0.34;
-  mix-blend-mode: lighten;
-  filter: blur(3px) contrast(1.2);
-  animation: heroEcho 6.5s ease-in-out infinite alternate;
-  will-change: transform;
-}
-
-.hero-layer-red {
-  opacity: 0.52;
-  mix-blend-mode: screen;
-  filter: url(#chroma-red);
-  animation: heroDriftRed 7.2s ease-in-out infinite alternate;
-  will-change: transform;
-}
-
+.hero-layer-echo,
+.hero-layer-red,
 .hero-layer-cyan {
-  opacity: 0.45;
-  mix-blend-mode: screen;
-  filter: url(#chroma-cyan);
-  animation: heroDriftCyan 8.4s ease-in-out infinite alternate;
-  will-change: transform;
+  display: none;
 }
 
 .hero.is-offscreen .hero-layer {
@@ -841,11 +823,10 @@ button {
   border-radius: 50%;
   opacity: 0;
   pointer-events: none;
-  mix-blend-mode: soft-light;
   background: radial-gradient(
     circle,
-    rgba(255, 255, 255, 0.34) 0%,
-    rgba(255, 255, 255, 0.12) 38%,
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(255, 255, 255, 0.04) 40%,
     transparent 70%
   );
   transform: translate3d(var(--hero-sx, -9999px), var(--hero-sy, -9999px), 0);
