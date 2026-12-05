@@ -821,24 +821,7 @@ button {
 }
 
 .hero-spotlight {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 900px;
-  height: 900px;
-  border-radius: 50%;
-  opacity: 0;
-  pointer-events: none;
-  background: radial-gradient(
-    circle,
-    rgba(255, 255, 255, 0.28) 0%,
-    rgba(120, 200, 255, 0.14) 32%,
-    rgba(255, 90, 90, 0.085) 54%,
-    transparent 74%
-  );
-  transform: translate3d(var(--hero-sx, -9999px), var(--hero-sy, -9999px), 0);
-  will-change: transform, opacity;
-  transition: opacity 0.35s var(--ease-editorial);
+  display: none;
 }
 
 @media (hover: hover) and (pointer: fine) {
