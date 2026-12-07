@@ -1280,7 +1280,7 @@ html.is-safari .hero-layer-echo {
   color: var(--text-primary);
   text-align: left;
   overflow: hidden;
-  cursor: pointer;
+  cursor: default;
 }
 
 .tattoo-band.is-hidden {
@@ -1368,23 +1368,64 @@ html.is-safari .tattoo-band-bg img {
   pointer-events: none;
 }
 
-.tattoo-band-fallback {
+.tattoo-band-media.is-play-blocked {
+  cursor: pointer;
+}
+
+.tattoo-band-media.is-play-blocked video {
+  pointer-events: auto;
+}
+
+.tattoo-band-play {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+  right: 14px;
+  bottom: 14px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 999px;
+  background-color: rgba(10, 10, 10, 0.62);
+  color: #FFFFFF;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  cursor: pointer;
   opacity: 0;
-  pointer-events: none;
-  z-index: 1;
-}
-
-.tattoo-band-media.is-fallback-active .tattoo-band-fallback {
-  opacity: 1;
-}
-
-.tattoo-band-media.is-fallback-active video {
   visibility: hidden;
+  pointer-events: none;
+  transform: scale(0.92);
+  transition:
+    opacity var(--duration-ui) var(--ease-editorial),
+    transform var(--duration-ui) var(--ease-editorial),
+    background-color var(--duration-ui) var(--ease-editorial),
+    border-color var(--duration-ui) var(--ease-editorial),
+    visibility var(--duration-ui) var(--ease-editorial);
+}
+
+.tattoo-band-media.is-play-blocked .tattoo-band-play {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: scale(1);
+}
+
+.tattoo-band-play:hover,
+.tattoo-band-play:focus-visible {
+  background-color: rgba(10, 10, 10, 0.86);
+  border-color: rgba(255, 255, 255, 0.6);
+  transform: scale(1.06);
+}
+
+.tattoo-band-play svg {
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+  stroke: none;
+  margin-left: 2px;
 }
 
 .tattoo-band-video::-webkit-media-controls,
@@ -1403,31 +1444,6 @@ html.is-safari .tattoo-band-bg img {
 .tattoo-band:focus-visible .tattoo-band-media img,
 .tattoo-band:focus-visible .tattoo-band-media video {
   transform: scale(1.025);
-}
-
-.tattoo-band-view {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -44%);
-  padding: 6px 14px;
-  background-color: #EAEAEA;
-  color: #0A0A0A;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  opacity: 0;
-  pointer-events: none;
-  transition:
-    opacity var(--duration-ui) var(--ease-editorial),
-    transform var(--duration-ui) var(--ease-editorial);
-}
-
-.tattoo-band:hover .tattoo-band-view,
-.tattoo-band:focus-visible .tattoo-band-view {
-  opacity: 1;
-  transform: translate(-50%, -50%);
 }
 
 .tattoo-band-year {
@@ -2439,96 +2455,8 @@ html.is-safari .review-card {
 }
 
 /* ==========================================================================
-   Fullscreen Lightbox & Legal Modal
+   Legal Modal
    ========================================================================== */
-
-.lightbox {
-  position: fixed;
-  inset: 0;
-  z-index: 60;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  background-color: var(--overlay-backdrop);
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  transition:
-    opacity var(--duration-ui) var(--ease-editorial),
-    visibility var(--duration-ui) var(--ease-editorial);
-}
-
-.lightbox.is-open {
-  opacity: 1;
-  visibility: visible;
-  pointer-events: auto;
-}
-
-.lightbox-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 16px 20px;
-  border-bottom: 1px solid var(--border-subtle);
-}
-
-.lightbox-stage {
-  position: relative;
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-  overflow: hidden;
-  touch-action: pan-y;
-}
-
-.lightbox-image,
-.lightbox-video {
-  max-width: min(92vw, 900px);
-  max-height: calc(100vh - 200px);
-  object-fit: contain;
-  border: 1px solid var(--border-subtle);
-  filter: none;
-}
-
-.lightbox-image[hidden],
-.lightbox-video[hidden] {
-  display: none;
-}
-
-.lightbox-nav {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  z-index: 2;
-}
-
-.lightbox-prev {
-  left: 16px;
-}
-
-.lightbox-next {
-  right: 16px;
-}
-
-.lightbox-bottom {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  padding: 18px 20px;
-  border-top: 1px solid var(--border-subtle);
-  background-color: var(--bg-primary);
-}
-
-@media (min-width: 768px) {
-  .lightbox-bottom {
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-    padding: 20px 32px;
-  }
-}
 
 .legal-modal {
   position: fixed;

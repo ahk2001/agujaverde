@@ -112,177 +112,8 @@
     });
   };
 
-  /* ------------------------------------------------------------------------
-     3. Fullscreen Lightbox (Arrows, Keyboard, Touch Swipe, WhatsApp CTA)
-     ------------------------------------------------------------------------ */
-  const initLightbox = () => {
-    const lightbox = document.getElementById('lightbox');
-    if (!lightbox) return;
-
-    const imgEl = lightbox.querySelector('#lightbox-image');
-    const videoEl = lightbox.querySelector('#lightbox-video');
-    const titleEl = lightbox.querySelector('#lightbox-title');
-    const metaEl = lightbox.querySelector('#lightbox-meta');
-    const counterEl = lightbox.querySelector('#lightbox-counter');
-    const whatsappEl = lightbox.querySelector('#lightbox-whatsapp');
-    const closeBtn = lightbox.querySelector('#lightbox-close');
-    const prevBtn = lightbox.querySelector('#lightbox-prev');
-    const nextBtn = lightbox.querySelector('#lightbox-next');
-    const stageEl = lightbox.querySelector('#lightbox-stage');
-
-    const getVisibleCards = () =>
-      Array.from(
-        document.querySelectorAll('.tattoo-card[data-lightbox-src], .tattoo-card[data-lightbox-video]')
-      ).filter((card) => !card.classList.contains('is-hidden'));
-
-    let activeIndex = 0;
-    let lastFocused = null;
-    let touchStartX = 0;
-
-    const resetLightboxVideo = () => {
-      if (!videoEl) return;
-      videoEl.pause();
-      videoEl.removeAttribute('src');
-      videoEl.removeAttribute('poster');
-      videoEl.load();
-      videoEl.hidden = true;
-    };
-
-    const renderSlide = (index) => {
-      const cards = getVisibleCards();
-      if (!cards.length) return;
-
-      activeIndex = (index + cards.length) % cards.length;
-      const card = cards[activeIndex];
-
-      const videoSrc = card.getAttribute('data-lightbox-video');
-      const posterSrc = card.getAttribute('data-lightbox-poster') || card.getAttribute('data-lightbox-src') || '';
-      const src = card.getAttribute('data-lightbox-src') || '';
-      const alt = card.getAttribute('data-lightbox-alt') || '';
-      const title = card.getAttribute('data-title') || '';
-      const artist = card.getAttribute('data-artist') || '';
-      const style = card.getAttribute('data-style') || '';
-
-      if (videoSrc && videoEl) {
-        imgEl.hidden = true;
-        imgEl.removeAttribute('src');
-        imgEl.alt = '';
-        videoEl.hidden = false;
-        if (posterSrc) videoEl.poster = posterSrc;
-        videoEl.defaultMuted = true;
-        videoEl.muted = true;
-        videoEl.playsInline = true;
-        videoEl.autoplay = true;
-        videoEl.loop = true;
-        videoEl.setAttribute('muted', '');
-        videoEl.setAttribute('playsinline', '');
-        videoEl.setAttribute('webkit-playsinline', '');
-        videoEl.src = videoSrc;
-        videoEl.setAttribute('aria-label', alt || title);
-        videoEl.load();
-        const tryPlayLightbox = () => {
-          if (videoEl.hidden) return;
-          const p = videoEl.play();
-          if (p && typeof p.catch === 'function') p.catch(() => {});
-        };
-        videoEl.addEventListener('canplay', tryPlayLightbox, { once: true });
-        tryPlayLightbox();
-      } else {
-        resetLightboxVideo();
-        imgEl.hidden = false;
-        imgEl.src = src;
-        imgEl.alt = alt;
-      }
-
-      titleEl.textContent = title;
-      metaEl.textContent = `${artist} · ${style}`;
-      counterEl.textContent = `${String(activeIndex + 1).padStart(2, '0')} / ${String(
-        cards.length
-      ).padStart(2, '0')}`;
-
-      const msg = encodeURIComponent(
-        `Hola ${STUDIO_NAME}, quiero algo similar a "${title}" (${style}) de ${artist}.`
-      );
-      whatsappEl.href = `https://wa.me/${STUDIO_WHATSAPP}?text=${msg}`;
-      whatsappEl.setAttribute('data-ref-title', title);
-      whatsappEl.setAttribute('data-ref-artist', artist);
-      whatsappEl.setAttribute('data-ref-style', style.split('·')[0].trim());
-      whatsappEl.setAttribute('data-ref-zone', '');
-    };
-
-    const openLightbox = (triggerCard) => {
-      const cards = getVisibleCards();
-      const index = cards.indexOf(triggerCard);
-      if (index === -1) return;
-
-      lastFocused = document.activeElement;
-      renderSlide(index);
-      lightbox.classList.add('is-open');
-      lightbox.setAttribute('aria-hidden', 'false');
-      document.body.style.overflow = 'hidden';
-      window.dispatchEvent(new CustomEvent('lightbox:toggle', { detail: { open: true } }));
-      closeBtn.focus();
-    };
-
-    const closeLightbox = () => {
-      resetLightboxVideo();
-      lightbox.classList.remove('is-open');
-      lightbox.setAttribute('aria-hidden', 'true');
-      document.body.style.overflow = '';
-      window.dispatchEvent(new CustomEvent('lightbox:toggle', { detail: { open: false } }));
-      if (lastFocused && typeof lastFocused.focus === 'function') {
-        lastFocused.focus();
-      }
-    };
-
-    document.addEventListener('click', (event) => {
-      const card = event.target.closest('.tattoo-card[data-lightbox-src], .tattoo-card[data-lightbox-video]');
-      if (card) {
-        openLightbox(card);
-      }
-    });
-
-    closeBtn.addEventListener('click', closeLightbox);
-    prevBtn.addEventListener('click', () => renderSlide(activeIndex - 1));
-    nextBtn.addEventListener('click', () => renderSlide(activeIndex + 1));
-
-    lightbox.addEventListener('click', (event) => {
-      if (event.target === stageEl || event.target === lightbox) {
-        closeLightbox();
-      }
-    });
-
-    document.addEventListener('keydown', (event) => {
-      if (!lightbox.classList.contains('is-open')) return;
-      const triageModal = document.getElementById('triage-modal');
-      if (triageModal && triageModal.classList.contains('is-open')) return;
-      if (event.key === 'Escape') closeLightbox();
-      if (event.key === 'ArrowLeft') renderSlide(activeIndex - 1);
-      if (event.key === 'ArrowRight') renderSlide(activeIndex + 1);
-    });
-
-    stageEl.addEventListener(
-      'touchstart',
-      (event) => {
-        touchStartX = event.changedTouches[0].clientX;
-      },
-      { passive: true }
-    );
-
-    stageEl.addEventListener(
-      'touchend',
-      (event) => {
-        const deltaX = event.changedTouches[0].clientX - touchStartX;
-        if (Math.abs(deltaX) > 48) {
-          renderSlide(deltaX > 0 ? activeIndex - 1 : activeIndex + 1);
-        }
-      },
-      { passive: true }
-    );
-  };
-
-  /* ------------------------------------------------------------------------
-     4. Featured Pieces Split Showcase
+/* ------------------------------------------------------------------------
+     3. Featured Pieces Split Showcase
      ------------------------------------------------------------------------ */
   const initShowcase = () => {
     const items = Array.from(document.querySelectorAll('.showcase-item[data-showcase-src]'));
@@ -1181,9 +1012,7 @@
       closeCalendar();
       modal.classList.remove('is-open');
       modal.setAttribute('aria-hidden', 'true');
-      const lightbox = document.getElementById('lightbox');
-      const lightboxOpen = lightbox && lightbox.classList.contains('is-open');
-      document.body.style.overflow = lightboxOpen ? 'hidden' : '';
+      document.body.style.overflow = '';
       if (lastFocused && typeof lastFocused.focus === 'function') {
         lastFocused.focus();
       }
@@ -1543,7 +1372,7 @@
   };
 
   /* ------------------------------------------------------------------------
-     2b. Portfolio Videos (Lazy Load + Autoplay on Scroll into View)
+     2b. Portfolio Videos (Lazy Preload + Autoplay + Safari Inline Play Button)
      ------------------------------------------------------------------------ */
   const initPortfolioVideos = () => {
     const bands = Array.from(document.querySelectorAll('.tattoo-band'));
@@ -1555,31 +1384,12 @@
           band,
           video,
           mediaBox: video.parentElement,
-          fallbackSrc: video.getAttribute('data-fallback-webp') || '',
-          posterSrc: video.getAttribute('poster') || '',
-          fallbackImg: null,
-          fallbackActive: false
+          blockedOnScroll: false
         };
       })
       .filter(Boolean);
 
     if (!videos.length) return;
-
-    let gestureUnlockArmed = false;
-
-    const onGestureUnlock = () => {
-      gestureUnlockArmed = false;
-      window.removeEventListener('touchend', onGestureUnlock);
-      window.removeEventListener('click', onGestureUnlock);
-      syncVisibleVideos();
-    };
-
-    const armGestureUnlock = () => {
-      if (gestureUnlockArmed) return;
-      gestureUnlockArmed = true;
-      window.addEventListener('touchend', onGestureUnlock, { passive: true });
-      window.addEventListener('click', onGestureUnlock, { passive: true });
-    };
 
     const ensureVideoFlags = (video) => {
       video.defaultMuted = true;
@@ -1593,85 +1403,63 @@
       video.setAttribute('autoplay', '');
     };
 
-    const ensureFallbackImg = (entry) => {
-      if (entry.fallbackImg || !entry.mediaBox) return entry.fallbackImg;
-      const img = document.createElement('img');
-      img.className = 'tattoo-band-fallback';
-      img.alt = '';
-      img.decoding = 'async';
-      img.addEventListener('load', () => {
-        if (img.getAttribute('src') === entry.fallbackSrc && entry.fallbackActive && entry.mediaBox) {
-          entry.mediaBox.classList.add('is-fallback-active');
-        }
-      });
-      entry.mediaBox.appendChild(img);
-      entry.fallbackImg = img;
-      return img;
-    };
-
-    const showFallback = (entry) => {
-      if (!entry.fallbackSrc || !entry.mediaBox) return;
-      entry.fallbackActive = true;
-      const img = ensureFallbackImg(entry);
-      if (img.getAttribute('src') !== entry.fallbackSrc) {
-        img.setAttribute('src', entry.fallbackSrc);
-      } else if (img.complete) {
-        entry.mediaBox.classList.add('is-fallback-active');
-      }
-    };
-
-    const pauseFallback = (entry) => {
-      if (!entry.fallbackImg || !entry.posterSrc) return;
-      if (entry.fallbackImg.getAttribute('src') !== entry.posterSrc) {
-        entry.fallbackImg.setAttribute('src', entry.posterSrc);
-      }
-    };
-
-    const clearFallback = (entry) => {
-      if (!entry.fallbackActive) return;
-      entry.fallbackActive = false;
+    const setPlayBlocked = (entry, blocked) => {
+      entry.blockedOnScroll = blocked;
       if (entry.mediaBox) {
-        entry.mediaBox.classList.remove('is-fallback-active');
+        entry.mediaBox.classList.toggle('is-play-blocked', blocked);
       }
     };
 
-    const attemptPlay = (entry) => {
+    const attemptPlay = (entry, fromUserGesture = false) => {
       const { video } = entry;
       ensureVideoFlags(video);
       if (video.preload !== 'auto') {
         video.preload = 'auto';
       }
       if (!video.paused) {
-        clearFallback(entry);
+        setPlayBlocked(entry, false);
         return;
       }
+      if (entry.blockedOnScroll && !fromUserGesture) return;
 
       const p = video.play();
       if (p && typeof p.then === 'function') {
         p.then(() => {
-          clearFallback(entry);
+          setPlayBlocked(entry, false);
         }).catch((err) => {
           if (video.dataset.shouldPlay !== '1') return;
-          if (err && err.name === 'NotAllowedError' && entry.fallbackSrc) {
-            // Safari Low Power Mode blocks <video> autoplay; swap to animated WebP fallback
-            showFallback(entry);
-          } else {
-            armGestureUnlock();
+          if (err && err.name === 'NotAllowedError') {
+            setPlayBlocked(entry, true);
           }
         });
       }
     };
 
     videos.forEach((entry) => {
-      const { video } = entry;
+      const { video, mediaBox } = entry;
       ensureVideoFlags(video);
+
       const onReady = () => {
-        if (video.dataset.shouldPlay === '1' && video.paused && !entry.fallbackActive) {
+        if (video.dataset.shouldPlay === '1' && video.paused && !entry.blockedOnScroll) {
           attemptPlay(entry);
         }
       };
+
       video.addEventListener('loadeddata', onReady);
       video.addEventListener('canplay', onReady);
+      video.addEventListener('playing', () => {
+        setPlayBlocked(entry, false);
+      });
+
+      if (mediaBox) {
+        mediaBox.addEventListener('click', (event) => {
+          if (!video.paused) return;
+          event.preventDefault();
+          event.stopPropagation();
+          video.dataset.shouldPlay = '1';
+          attemptPlay(entry, true);
+        });
+      }
     });
 
     const hydrateVideo = (video) => {
@@ -1681,18 +1469,17 @@
       video.dataset.hydrated = '1';
     };
 
-    let lightboxOpen = false;
     let rafId = null;
 
     const syncVisibleVideos = () => {
       rafId = null;
       const vh = window.innerHeight || 900;
 
-      if (lightboxOpen || document.hidden) {
+      if (document.hidden) {
         videos.forEach((entry) => {
           entry.video.dataset.shouldPlay = '0';
+          setPlayBlocked(entry, false);
           if (!entry.video.paused) entry.video.pause();
-          pauseFallback(entry);
         });
         return;
       }
@@ -1701,8 +1488,8 @@
         const { band, video } = entry;
         if (band.classList.contains('is-hidden')) {
           video.dataset.shouldPlay = '0';
+          setPlayBlocked(entry, false);
           if (!video.paused) video.pause();
-          pauseFallback(entry);
           return;
         }
 
@@ -1729,8 +1516,8 @@
         if (shouldPlay) {
           attemptPlay(entry);
         } else {
+          setPlayBlocked(entry, false);
           if (!video.paused) video.pause();
-          pauseFallback(entry);
         }
       });
     };
@@ -1768,10 +1555,6 @@
     window.addEventListener('resize', scheduleSync, { passive: true });
     document.addEventListener('visibilitychange', scheduleSync);
     window.addEventListener('portfolio:filter', syncVisibleVideos);
-    window.addEventListener('lightbox:toggle', (event) => {
-      lightboxOpen = Boolean(event.detail?.open);
-      syncVisibleVideos();
-    });
 
     scheduleSync();
   };
@@ -1787,7 +1570,6 @@
     initArtistParallax();
     initPortfolioFilters();
     initPortfolioVideos();
-    initLightbox();
     initShowcase();
     initFaqAccordion();
     initLegalModal();
