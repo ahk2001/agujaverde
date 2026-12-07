@@ -168,13 +168,24 @@
         imgEl.alt = '';
         videoEl.hidden = false;
         if (posterSrc) videoEl.poster = posterSrc;
+        videoEl.defaultMuted = true;
         videoEl.muted = true;
         videoEl.playsInline = true;
+        videoEl.autoplay = true;
         videoEl.loop = true;
+        videoEl.setAttribute('muted', '');
+        videoEl.setAttribute('playsinline', '');
+        videoEl.setAttribute('webkit-playsinline', '');
         videoEl.src = videoSrc;
         videoEl.setAttribute('aria-label', alt || title);
         videoEl.load();
-        videoEl.play().catch(() => {});
+        const tryPlayLightbox = () => {
+          if (videoEl.hidden) return;
+          const p = videoEl.play();
+          if (p && typeof p.catch === 'function') p.catch(() => {});
+        };
+        videoEl.addEventListener('canplay', tryPlayLightbox, { once: true });
+        tryPlayLightbox();
       } else {
         resetLightboxVideo();
         imgEl.hidden = false;
@@ -1541,16 +1552,67 @@
 
     if (!videos.length) return;
 
+    let gestureUnlockArmed = false;
+
+    const armGestureUnlock = () => {
+      if (gestureUnlockArmed) return;
+      gestureUnlockArmed = true;
+      const unlock = () => {
+        gestureUnlockArmed = false;
+        scheduleSync();
+      };
+      window.addEventListener('touchstart', unlock, { once: true, passive: true });
+      window.addEventListener('pointerdown', unlock, { once: true, passive: true });
+    };
+
+    const attemptPlay = (video) => {
+      video.defaultMuted = true;
+      video.muted = true;
+      video.playsInline = true;
+      video.loop = true;
+      if (!video.paused) return;
+
+      const p = video.play();
+      if (p && typeof p.catch === 'function') {
+        p.catch(() => {
+          if (video.dataset.shouldPlay === '1') {
+            armGestureUnlock();
+          }
+        });
+      }
+    };
+
     const hydrateVideo = (video) => {
       if (video.dataset.hydrated === '1') return;
       const source = video.querySelector('source[data-src]');
+      const src = (source && source.getAttribute('data-src')) || video.dataset.src || '';
       if (source) {
-        source.src = source.getAttribute('data-src') || '';
         source.removeAttribute('data-src');
-      } else if (video.dataset.src) {
-        video.src = video.dataset.src;
+      }
+      video.preload = 'auto';
+      video.defaultMuted = true;
+      video.muted = true;
+      video.playsInline = true;
+      video.loop = true;
+      video.autoplay = true;
+      video.setAttribute('muted', '');
+      video.setAttribute('playsinline', '');
+      video.setAttribute('webkit-playsinline', '');
+      video.setAttribute('autoplay', '');
+      if (src) {
+        // Assign directly on <video> so WebKit/Safari reliably loads lazy sources
+        video.src = src;
       }
       video.dataset.hydrated = '1';
+      video.addEventListener(
+        'canplay',
+        () => {
+          if (video.dataset.shouldPlay === '1' && video.paused) {
+            attemptPlay(video);
+          }
+        },
+        { once: true }
+      );
       video.load();
     };
 
@@ -1563,6 +1625,7 @@
 
       if (lightboxOpen || document.hidden) {
         videos.forEach(({ video }) => {
+          video.dataset.shouldPlay = '0';
           if (!video.paused) video.pause();
         });
         return;
@@ -1570,6 +1633,7 @@
 
       videos.forEach(({ band, video }, idx) => {
         if (band.classList.contains('is-hidden')) {
+          video.dataset.shouldPlay = '0';
           if (!video.paused) video.pause();
           return;
         }
@@ -1588,18 +1652,14 @@
         }
 
         const shouldPlay = isOnScreen && !coveredByNext;
+        video.dataset.shouldPlay = shouldPlay ? '1' : '0';
 
-        if (rect.top < vh * 1.9 && rect.bottom > -vh * 0.6) {
+        if (shouldPlay || (rect.top < vh * 1.9 && rect.bottom > -vh * 0.6)) {
           hydrateVideo(video);
         }
 
         if (shouldPlay) {
-          video.muted = true;
-          video.playsInline = true;
-          if (video.paused) {
-            const p = video.play();
-            if (p && typeof p.catch === 'function') p.catch(() => {});
-          }
+          attemptPlay(video);
         } else if (!video.paused) {
           video.pause();
         }
