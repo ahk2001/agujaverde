@@ -107,6 +107,7 @@
           const shouldShow = selected === 'all' || category === selected;
           card.classList.toggle('is-hidden', !shouldShow);
         });
+        window.dispatchEvent(new CustomEvent('portfolio:filter'));
       });
     });
   };
@@ -1554,16 +1555,18 @@
 
     let gestureUnlockArmed = false;
 
+    const onGestureUnlock = () => {
+      gestureUnlockArmed = false;
+      window.removeEventListener('touchend', onGestureUnlock);
+      window.removeEventListener('click', onGestureUnlock);
+      syncVisibleVideos();
+    };
+
     const armGestureUnlock = () => {
       if (gestureUnlockArmed) return;
       gestureUnlockArmed = true;
-      const unlock = () => {
-        gestureUnlockArmed = false;
-        scheduleSync();
-      };
-      window.addEventListener('touchstart', unlock, { once: true, passive: true });
-      window.addEventListener('touchend', unlock, { once: true, passive: true });
-      window.addEventListener('pointerdown', unlock, { once: true, passive: true });
+      window.addEventListener('touchend', onGestureUnlock, { passive: true });
+      window.addEventListener('click', onGestureUnlock, { passive: true });
     };
 
     const ensureVideoFlags = (video) => {
@@ -1695,9 +1698,10 @@
     window.addEventListener('scroll', scheduleSync, { passive: true });
     window.addEventListener('resize', scheduleSync, { passive: true });
     document.addEventListener('visibilitychange', scheduleSync);
+    window.addEventListener('portfolio:filter', syncVisibleVideos);
     window.addEventListener('lightbox:toggle', (event) => {
       lightboxOpen = Boolean(event.detail?.open);
-      scheduleSync();
+      syncVisibleVideos();
     });
 
     scheduleSync();

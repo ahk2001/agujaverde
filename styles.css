@@ -1364,6 +1364,21 @@ html.is-safari .tattoo-band-bg img {
   transition: transform 0.65s var(--ease-editorial);
 }
 
+.tattoo-band-media video {
+  pointer-events: none;
+}
+
+.tattoo-band-video::-webkit-media-controls,
+.tattoo-band-video::-webkit-media-controls-enclosure,
+.tattoo-band-video::-webkit-media-controls-panel,
+.tattoo-band-video::-webkit-media-controls-play-button,
+.tattoo-band-video::-webkit-media-controls-start-playback-button {
+  display: none !important;
+  -webkit-appearance: none !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
 .tattoo-band:hover .tattoo-band-media img,
 .tattoo-band:hover .tattoo-band-media video,
 .tattoo-band:focus-visible .tattoo-band-media img,
