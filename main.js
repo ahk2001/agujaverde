@@ -1548,8 +1548,20 @@
   const initPortfolioVideos = () => {
     const bands = Array.from(document.querySelectorAll('.tattoo-band'));
     const videos = bands
-      .map((band) => ({ band, video: band.querySelector('video.tattoo-band-video') }))
-      .filter((entry) => entry.video);
+      .map((band) => {
+        const video = band.querySelector('video.tattoo-band-video');
+        if (!video) return null;
+        return {
+          band,
+          video,
+          mediaBox: video.parentElement,
+          fallbackSrc: video.getAttribute('data-fallback-webp') || '',
+          posterSrc: video.getAttribute('poster') || '',
+          fallbackImg: null,
+          fallbackActive: false
+        };
+      })
+      .filter(Boolean);
 
     if (!videos.length) return;
 
@@ -1581,28 +1593,81 @@
       video.setAttribute('autoplay', '');
     };
 
-    const attemptPlay = (video) => {
+    const ensureFallbackImg = (entry) => {
+      if (entry.fallbackImg || !entry.mediaBox) return entry.fallbackImg;
+      const img = document.createElement('img');
+      img.className = 'tattoo-band-fallback';
+      img.alt = '';
+      img.decoding = 'async';
+      img.addEventListener('load', () => {
+        if (img.getAttribute('src') === entry.fallbackSrc && entry.fallbackActive && entry.mediaBox) {
+          entry.mediaBox.classList.add('is-fallback-active');
+        }
+      });
+      entry.mediaBox.appendChild(img);
+      entry.fallbackImg = img;
+      return img;
+    };
+
+    const showFallback = (entry) => {
+      if (!entry.fallbackSrc || !entry.mediaBox) return;
+      entry.fallbackActive = true;
+      const img = ensureFallbackImg(entry);
+      if (img.getAttribute('src') !== entry.fallbackSrc) {
+        img.setAttribute('src', entry.fallbackSrc);
+      } else if (img.complete) {
+        entry.mediaBox.classList.add('is-fallback-active');
+      }
+    };
+
+    const pauseFallback = (entry) => {
+      if (!entry.fallbackImg || !entry.posterSrc) return;
+      if (entry.fallbackImg.getAttribute('src') !== entry.posterSrc) {
+        entry.fallbackImg.setAttribute('src', entry.posterSrc);
+      }
+    };
+
+    const clearFallback = (entry) => {
+      if (!entry.fallbackActive) return;
+      entry.fallbackActive = false;
+      if (entry.mediaBox) {
+        entry.mediaBox.classList.remove('is-fallback-active');
+      }
+    };
+
+    const attemptPlay = (entry) => {
+      const { video } = entry;
       ensureVideoFlags(video);
       if (video.preload !== 'auto') {
         video.preload = 'auto';
       }
-      if (!video.paused) return;
+      if (!video.paused) {
+        clearFallback(entry);
+        return;
+      }
 
       const p = video.play();
-      if (p && typeof p.catch === 'function') {
-        p.catch(() => {
-          if (video.dataset.shouldPlay === '1') {
+      if (p && typeof p.then === 'function') {
+        p.then(() => {
+          clearFallback(entry);
+        }).catch((err) => {
+          if (video.dataset.shouldPlay !== '1') return;
+          if (err && err.name === 'NotAllowedError' && entry.fallbackSrc) {
+            // Safari Low Power Mode blocks <video> autoplay; swap to animated WebP fallback
+            showFallback(entry);
+          } else {
             armGestureUnlock();
           }
         });
       }
     };
 
-    videos.forEach(({ video }) => {
+    videos.forEach((entry) => {
+      const { video } = entry;
       ensureVideoFlags(video);
       const onReady = () => {
-        if (video.dataset.shouldPlay === '1' && video.paused) {
-          attemptPlay(video);
+        if (video.dataset.shouldPlay === '1' && video.paused && !entry.fallbackActive) {
+          attemptPlay(entry);
         }
       };
       video.addEventListener('loadeddata', onReady);
@@ -1624,17 +1689,20 @@
       const vh = window.innerHeight || 900;
 
       if (lightboxOpen || document.hidden) {
-        videos.forEach(({ video }) => {
-          video.dataset.shouldPlay = '0';
-          if (!video.paused) video.pause();
+        videos.forEach((entry) => {
+          entry.video.dataset.shouldPlay = '0';
+          if (!entry.video.paused) entry.video.pause();
+          pauseFallback(entry);
         });
         return;
       }
 
-      videos.forEach(({ band, video }, idx) => {
+      videos.forEach((entry, idx) => {
+        const { band, video } = entry;
         if (band.classList.contains('is-hidden')) {
           video.dataset.shouldPlay = '0';
           if (!video.paused) video.pause();
+          pauseFallback(entry);
           return;
         }
 
@@ -1659,9 +1727,10 @@
         }
 
         if (shouldPlay) {
-          attemptPlay(video);
-        } else if (!video.paused) {
-          video.pause();
+          attemptPlay(entry);
+        } else {
+          if (!video.paused) video.pause();
+          pauseFallback(entry);
         }
       });
     };
