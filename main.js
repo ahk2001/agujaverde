@@ -1562,14 +1562,27 @@
         scheduleSync();
       };
       window.addEventListener('touchstart', unlock, { once: true, passive: true });
+      window.addEventListener('touchend', unlock, { once: true, passive: true });
       window.addEventListener('pointerdown', unlock, { once: true, passive: true });
     };
 
-    const attemptPlay = (video) => {
+    const ensureVideoFlags = (video) => {
       video.defaultMuted = true;
       video.muted = true;
       video.playsInline = true;
       video.loop = true;
+      video.autoplay = true;
+      video.setAttribute('muted', '');
+      video.setAttribute('playsinline', '');
+      video.setAttribute('webkit-playsinline', '');
+      video.setAttribute('autoplay', '');
+    };
+
+    const attemptPlay = (video) => {
+      ensureVideoFlags(video);
+      if (video.preload !== 'auto') {
+        video.preload = 'auto';
+      }
       if (!video.paused) return;
 
       const p = video.play();
@@ -1582,38 +1595,22 @@
       }
     };
 
+    videos.forEach(({ video }) => {
+      ensureVideoFlags(video);
+      const onReady = () => {
+        if (video.dataset.shouldPlay === '1' && video.paused) {
+          attemptPlay(video);
+        }
+      };
+      video.addEventListener('loadeddata', onReady);
+      video.addEventListener('canplay', onReady);
+    });
+
     const hydrateVideo = (video) => {
       if (video.dataset.hydrated === '1') return;
-      const source = video.querySelector('source[data-src]');
-      const src = (source && source.getAttribute('data-src')) || video.dataset.src || '';
-      if (source) {
-        source.removeAttribute('data-src');
-      }
+      ensureVideoFlags(video);
       video.preload = 'auto';
-      video.defaultMuted = true;
-      video.muted = true;
-      video.playsInline = true;
-      video.loop = true;
-      video.autoplay = true;
-      video.setAttribute('muted', '');
-      video.setAttribute('playsinline', '');
-      video.setAttribute('webkit-playsinline', '');
-      video.setAttribute('autoplay', '');
-      if (src) {
-        // Assign directly on <video> so WebKit/Safari reliably loads lazy sources
-        video.src = src;
-      }
       video.dataset.hydrated = '1';
-      video.addEventListener(
-        'canplay',
-        () => {
-          if (video.dataset.shouldPlay === '1' && video.paused) {
-            attemptPlay(video);
-          }
-        },
-        { once: true }
-      );
-      video.load();
     };
 
     let lightboxOpen = false;
